@@ -28,6 +28,25 @@ const shapes = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  all: (
+    <path d="M5 5h5.5v5.5H5zM13.5 5H19v5.5h-5.5zM5 13.5h5.5V19H5zM13.5 13.5H19V19h-5.5z" />
+  ),
+  top: (
+    <path d="M8.5 5L4 8l2 4 2-1v8h8v-8l2 1 2-4-4.5-3c-.8 1.3-2 2-3.5 2s-2.7-.7-3.5-2z" />
+  ),
+  bottom: <path d="M8 4h8l1.5 16h-4L12 10l-1.5 10h-4z" />,
+  dress: <path d="M9 4c.5 2.5 5.5 2.5 6 0l1 5-1.5 3L18 20H6l3.5-8L8 9z" />,
+  layer: <path d="M9 4L5 7l-1 9h3v4h10v-4h3l-1-9-4-3-3 5zM12 9v11" />,
+  shoes: (
+    <path d="M4 9v7h16c0-3-2.5-3.5-5-4.5-2-.8-3-2.5-3-2.5-2 1.5-6 1.5-8 0z" />
+  ),
+  bag: <path d="M5 9h14l1 11H4zM9 9V7.5a3 3 0 0 1 6 0V9" />,
+  accessory: <path d="M5 16c0-10 14-10 14 0M3 16c5-1.5 13-1.5 18 1M12 8.5V7" />,
+  archived: <path d="M4 6h16v4H4zM5.5 10v9h13v-9M10 13.5h4" />,
+  chart: <path d="M5 19V13M10 19V9M15 19V5M20 19v-8" />,
+  laundry: (
+    <path d="M3.5 7l2 12h13l2-12M4 10c2-2 4 2 6.5 0s4 2 9.5 0" />
+  ),
   previous: <path d="M15 5l-7 7 7 7" />,
   next: <path d="M9 5l7 7-7 7" />,
   swap: <path d="M5 9H18M15 5L19 9M19 15H6M9 19L5 15" />,

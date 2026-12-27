@@ -1,0 +1,123 @@
+/* Pieces | Insights */
+.views {
+  display: inline-flex;
+  padding: var(--space-4);
+  border: var(--border-line);
+  border-radius: var(--radius-toggle);
+  background: var(--color-sidebar);
+}
+
+.views a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-frame);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.views a:hover {
+  color: var(--color-text);
+}
+
+.views a[aria-current='page'] {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-16);
+  /* Lines the first icon up with the title */
+  margin: 0 0 var(--space-20) -12px;
+}
+
+.count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tall enough that the panel does not jump when a filter leaves few pieces */
+.panel {
+  min-height: min(calc(100vh - 204px), 880px);
+  margin: var(--space-8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  height: 232px;
+  border: 2px dashed var(--color-field-border);
+  border-radius: var(--radius-frame);
+  color: var(--color-panel-text-muted);
+}
+
+.add:hover {
+  background: #fff;
+}
+
+.add svg {
+  width: 32px;
+  height: 32px;
+}
+
+.note {
+  margin: var(--space-20) var(--space-8) 0;
+}
+
+.quiet {
+  color: var(--color-text-muted);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  padding: 48px var(--space-20) 60px;
+  text-align: center;
+}
+
+@media (max-width: 699px) {
+  .options {
+    margin: 0 0 var(--space-12);
+  }
+
+  .options > * {
+    /* Lets each bar scroll by itself instead of widening the page */
+    flex: 0 0 calc(100% + 2 * var(--page-padding));
+  }
+
+  .panel {
+    min-height: 0;
+    margin-block: 0;
+    margin-inline: calc(-1 * var(--page-padding));
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .add {
+    height: 156px;
+  }
+
+  .note {
+    margin-inline: 0;
+  }
+}

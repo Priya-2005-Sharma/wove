@@ -1,0 +1,98 @@
+.tile {
+  position: relative;
+  display: block;
+  height: 232px;
+  border-radius: var(--radius-frame);
+  color: var(--color-panel-text);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+
+.tile:hover {
+  background: #fff;
+}
+
+.picture {
+  position: absolute;
+  inset: 18px 18px 40px;
+}
+
+.inLaundry .picture {
+  opacity: 0.35;
+}
+
+.number {
+  position: absolute;
+  bottom: 6px;
+  left: var(--space-8);
+  color: var(--color-panel-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+/* Shown when pointing at a tile, or always where there is no mouse */
+.name {
+  position: absolute;
+  right: var(--space-8);
+  bottom: 6px;
+  left: 34px;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration-short) var(--ease-out);
+}
+
+.tile:hover .name,
+.tile:focus-visible .name {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .name {
+    opacity: 1;
+  }
+}
+
+.unworn {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  padding: 1px var(--space-8);
+  border-radius: 4px;
+  background: var(--color-accent-on-panel);
+  color: #fff;
+  font-size: var(--text-xs);
+}
+
+.laundry {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  border-radius: var(--radius-round);
+  background: var(--color-page);
+  color: #fff;
+}
+
+/* Phone: three small tiles in a row leave no room for names */
+@media (max-width: 699px) {
+  .tile {
+    height: 156px;
+  }
+
+  .picture {
+    inset: 12px 10px 32px;
+  }
+
+  .name {
+    display: none;
+  }
+}

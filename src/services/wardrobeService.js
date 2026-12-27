@@ -202,6 +202,16 @@ export async function getDaysSinceWornByPiece() {
   return Object.fromEntries(days.filter(([, count]) => count !== Infinity))
 }
 
+// How often each piece was worn, such as { p1: 2 }. Pieces that were never worn
+// are left out.
+export async function getTimesWornByPiece() {
+  const times = {}
+  for (const id of store.wearHistory.flatMap((entry) => entry.pieceIds)) {
+    times[id] = (times[id] ?? 0) + 1
+  }
+  return times
+}
+
 // Today's entry, or null if nothing is logged for today yet.
 export async function getWornToday() {
   const today = getToday()

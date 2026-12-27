@@ -241,6 +241,12 @@ describe('what Home needs', () => {
     expect(days).not.toHaveProperty('p12')
   })
 
+  it('counts how often each piece was worn', async () => {
+    const times = await service.getTimesWornByPiece()
+    expect(times).toMatchObject({ p2: 3, p9: 4, p3: 1 })
+    expect(times).not.toHaveProperty('p12')
+  })
+
   it('logs what is worn today, and can take it back', async () => {
     expect(await service.getWornToday()).toBeNull()
     const entry = await service.logWear(BEST, 'office')

@@ -1,0 +1,56 @@
+.bar {
+  /* The options measure their position from here */
+  position: relative;
+  display: flex;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: 46px;
+  min-height: var(--control-height);
+  padding: 0 var(--space-12);
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-short) var(--ease-out);
+}
+
+.option:hover,
+.option[aria-pressed='true'] {
+  color: var(--color-text);
+}
+
+.option[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: var(--space-12);
+  bottom: 4px;
+  left: var(--space-12);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
+}
+
+/* Inside the button, because a scrolling bar would cut an outline off */
+.option:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-control);
+}
+
+/* Phone: the bar reaches both screen edges and scrolls sideways */
+@media (max-width: 699px) {
+  .bar {
+    max-width: calc(100% + 2 * var(--page-padding));
+    margin: 0 calc(-1 * var(--page-padding));
+    padding: 0 var(--space-8);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
