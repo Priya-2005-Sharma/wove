@@ -1,0 +1,10 @@
+.figure {
+  position: relative;
+  /* Keeps the pieces' stacking order from affecting anything outside */
+  isolation: isolate;
+  width: 100%;
+}
+
+.piece {
+  position: absolute;
+}

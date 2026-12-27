@@ -1,0 +1,66 @@
+.lightbox {
+  /* The usual red is too pale on a light background */
+  --focus-ring: 2px solid var(--color-accent-on-panel);
+
+  position: relative;
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-panel-text);
+}
+
+/* A soft inner edge, as if lit from behind */
+.lightbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 36px rgba(20, 24, 30, 0.09),
+    inset 0 1px 0 #fff;
+  pointer-events: none;
+}
+
+.panel {
+  padding: var(--space-12);
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  height: clamp(420px, calc(100vh - 322px), 620px);
+  padding: var(--space-28);
+}
+
+/*
+  On the stage the height is fixed, so the figure's width follows from it.
+  Naming both classes makes this rule win over the figure's own width.
+*/
+.lightbox.stage > * {
+  width: auto;
+  height: 100%;
+}
+
+@media (max-width: 1000px) {
+  .stage {
+    height: 470px;
+  }
+}
+
+/* Phone: the panel reaches both edges of the screen, without a frame */
+@media (max-width: 699px) {
+  .lightbox {
+    margin-inline: calc(-1 * var(--page-padding));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .panel {
+    padding: var(--space-8);
+  }
+
+  .stage {
+    height: min(50vh, 440px);
+    padding: 14px;
+  }
+}

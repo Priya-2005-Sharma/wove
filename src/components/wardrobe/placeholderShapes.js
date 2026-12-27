@@ -1,0 +1,164 @@
+/*
+  PLACEHOLDER ARTWORK. Simple shapes drawn for this project, one for each
+  subcategory. They stand in until pieces have photos, and are not copied from
+  the prototype.
+
+  Every shape is 100 high. Its width is its PIECE_RATIOS value x 100.
+    outline  the filled shape
+    details  thin lines on top: seams, pockets, buttons
+    isPair   the shape is one shoe, and is drawn twice
+*/
+
+const longSleeves =
+  'M37 7C44 12 56 12 63 7L77 12C85 20 89 42 96 78L83 82L76 46V94H24V46L17 82L4 78C11 42 15 20 23 12Z'
+const cuffs = 'M5 73L18 77M95 73L82 77'
+const longCoat =
+  'M26 4H46L57 9C63 17 66 40 69 66L60 68L55 38L59 97H13L17 38L12 68L3 66C6 40 9 17 15 9Z'
+
+export const placeholderShapes = {
+  // Tops
+  't-shirt': {
+    outline:
+      'M36 7C43 14 57 14 64 7L78 12L97 34L84 46L76 39V94H24V39L16 46L3 34L22 12Z',
+    details: 'M34 8C42 20 58 20 66 8M24 89H76M8 38L19 42M92 38L81 42',
+  },
+  shirt: {
+    outline: longSleeves,
+    details: `${cuffs}M37 7L33 15L43 24L50 13L57 24L67 15L63 7M50 13V94M58 38H69V50H58Z`,
+  },
+  jumper: {
+    outline: longSleeves,
+    details: `${cuffs}M34 8C42 20 58 20 66 8M24 86H76M32 86V94M41 86V94M50 86V94M59 86V94M68 86V94`,
+  },
+  sweatshirt: {
+    outline: longSleeves,
+    details: `${cuffs}M34 8C42 20 58 20 66 8M46 17L50 24L54 17M24 86H76M35 80L39 62H61L65 80Z`,
+  },
+
+  // Bottoms
+  trousers: {
+    outline: 'M10 3H42L50 97H29L26 38L23 97H2Z',
+    details: 'M9 9H43M26 9V38M17 9L13 97M35 9L39 97',
+  },
+  jeans: {
+    outline: 'M7 3H37L41 97H25L22 36L19 97H3Z',
+    details:
+      'M7 9H37M22 9V36M7 18C12 18 15 15 15 9M37 18C32 18 29 15 29 9M3 92H19M25 92H41',
+  },
+  skirt: {
+    outline: 'M20 3H48L66 93C46 98 22 98 2 93Z',
+    details: 'M19 10H49M24 10L13 95M30 10L25 96M38 10L43 96M44 10L55 95',
+  },
+  shorts: {
+    outline: 'M14 4H76L87 92H50L45 48L40 92H3Z',
+    details: 'M13 15H77M45 15V48M4 82H41M49 82H86',
+  },
+
+  // Dresses
+  'shirt dress': {
+    outline:
+      'M23 4L30 9L37 4L46 8L57 30L48 35L44 28L43 46L53 96H7L17 46L16 28L12 35L3 30L14 8Z',
+    details: 'M23 4L20 9L26 15L30 9L34 15L40 9L37 4M30 9V96M17 44H43M16 49H44',
+  },
+  'midi dress': {
+    outline:
+      'M16 3H20C21 14 35 14 36 3H40L42 22L38 42L53 93C38 98 18 98 3 93L18 42L14 22Z',
+    details: 'M18 42C24 44 32 44 38 42M23 43L16 95M33 43L40 95',
+  },
+  jumpsuit: {
+    outline:
+      'M14 3H18C19 14 31 14 32 3H36L39 22L36 42L45 97H28L25 58L22 97H5L14 42L11 22Z',
+    details: 'M14 40H36M14 45H36M25 14V58',
+  },
+
+  // Layers
+  blazer: {
+    outline:
+      'M37 5H63L78 11C86 20 89 48 95 82L82 85L76 46L78 95H22L24 46L18 85L5 82C11 48 14 20 22 11Z',
+    details:
+      'M37 5L50 54L63 5M37 5L29 24L37 27L33 32L50 54M63 5L71 24L63 27L67 32L50 54M50 54V95M29 68H41M59 68H71M54 60H55M54 70H55',
+  },
+  cardigan: {
+    outline:
+      'M38 6H62L77 12C85 20 89 42 96 78L83 82L76 46V94H24V46L17 82L4 78C11 42 15 20 23 12Z',
+    details: `${cuffs}M38 6L50 44L62 6M50 44V94M54 52H55M54 64H55M54 76H55M24 87H76`,
+  },
+  coat: {
+    outline: longCoat,
+    details:
+      'M26 4L36 34L46 4M26 4L20 18L36 34M46 4L52 18L36 34M36 34V97M18 62H29M43 62H54M40 42H41M40 56H41M40 70H41',
+  },
+  'trench coat': {
+    outline: longCoat,
+    details:
+      'M26 4L36 28L46 4M26 4L19 16L28 22M46 4L53 16L44 22M36 28V97M16 46H56M16 51H56M32 45H40V52H32ZM29 34H30M42 34H43M29 60H30M42 60H43M17 70L25 66M55 70L47 66',
+  },
+  raincoat: {
+    outline:
+      'M24 15C22 0 50 0 48 15L57 18C63 24 66 44 69 68L60 70L55 44L59 97H13L17 44L12 70L3 68C6 44 9 24 15 18Z',
+    details:
+      'M24 15C28 26 44 26 48 15M29 14C30 5 42 5 43 14M36 23V97M18 64H30V68H18ZM42 64H54V68H42Z',
+  },
+
+  // Shoes: one shoe, 110 wide and 46 high
+  trainers: {
+    isPair: true,
+    outline: 'M8 7C16 12 24 11 31 5L56 19C70 25 101 21 103 35V43H8Z',
+    details: 'M8 36H103M38 16L45 10M46 20L53 14M8 22C16 24 22 26 24 36',
+  },
+  loafers: {
+    isPair: true,
+    outline: 'M8 13C16 18 26 18 34 14L58 18C78 20 102 23 103 38V42H34L32 39H28V43H8Z',
+    details: 'M8 36H103M34 14C38 24 54 28 64 19M45 22L51 16',
+  },
+  boots: {
+    isPair: true,
+    outline: 'M14 2H46L47 19C62 25 101 21 103 37V43H38L36 40H30V44H12Z',
+    details: 'M13 37H103M32 2L35 18L40 2M14 7H46',
+  },
+  sandals: {
+    isPair: true,
+    outline:
+      'M8 35H103V42H8ZM16 35C18 8 42 8 48 35H40C36 18 26 18 24 35ZM64 35C70 18 90 18 95 35H87C83 26 76 26 72 35Z',
+    details: 'M8 38H103',
+  },
+
+  // Bags
+  tote: {
+    outline: 'M6 36H64L68 96H2ZM19 36C19 4 51 4 51 36H46C46 11 24 11 24 36Z',
+    details: 'M5 43H65M19 43V54M51 43V54',
+  },
+  crossbody: {
+    outline:
+      'M8 50H68C71 50 72 52 72 55V88C72 93 69 96 64 96H12C7 96 4 93 4 88V55C4 52 5 50 8 50ZM10 50C8 -12 68 -12 66 50H62C63 -4 13 -4 14 50Z',
+    details: 'M4 56C6 78 70 78 72 56M36 70V76',
+  },
+  backpack: {
+    outline:
+      'M16 28C16 6 58 6 58 28L62 34V90C62 94 60 96 56 96H18C14 96 12 94 12 90V34ZM12 46L6 52V88H12ZM62 46L68 52V88H62ZM30 11C30 1 44 1 44 11H41C41 5 33 5 33 11Z',
+    details: 'M13 36C24 42 50 42 61 36M20 60H54V88H20ZM20 68H54',
+  },
+
+  // Accessories
+  scarf: {
+    outline:
+      'M10 14C16 2 44 2 50 14C54 24 46 32 40 34L46 94H30L28 40L24 78H10L16 33C10 30 7 22 10 14Z',
+    details:
+      'M14 16C22 24 38 24 46 16M16 33C24 36 32 36 40 34M34 88V94M38 88V94M42 88V94M14 73V78M18 73V78',
+  },
+  belt: {
+    outline:
+      'M60 26C96 26 114 38 114 52C114 68 92 78 60 78C28 78 6 68 6 52C6 38 24 26 60 26ZM60 38C36 38 20 44 20 51C20 58 36 63 60 63C84 63 100 58 100 51C100 44 84 38 60 38Z',
+    details: 'M50 63H70V78H50ZM60 67V74M78 70H79M86 68H87',
+  },
+  hat: {
+    outline:
+      'M14 66C10 20 84 12 90 58C102 60 114 67 117 78C96 70 60 70 14 78Z',
+    details: 'M14 66C40 60 66 58 90 58M50 28C44 36 42 50 43 62M50 25H52',
+  },
+  jewellery: {
+    outline:
+      'M4 6C4 48 22 72 40 72C58 72 76 48 76 6H72C72 44 56 68 40 68C24 68 8 44 8 6ZM40 72L49 84L40 96L31 84Z',
+    details: 'M31 84H49M40 72V96',
+  },
+}

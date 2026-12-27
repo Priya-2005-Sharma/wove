@@ -1,0 +1,36 @@
+.garment {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.garment > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.garment > svg,
+.cutout {
+  object-fit: contain;
+  filter: var(--shadow-garment);
+}
+
+/* A photo that still has its background is shown as a printed photograph */
+.print {
+  object-fit: cover;
+  border: 4px solid #fff;
+  border-bottom-width: 12px;
+  filter: var(--shadow-garment);
+}
+
+.garment > .missing {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px dashed var(--color-field-border);
+  border-radius: var(--radius-frame);
+  color: var(--color-panel-text-muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
