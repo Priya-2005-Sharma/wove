@@ -25,7 +25,7 @@ function render(address = '/wardrobe', wardrobe = pieces) {
 
 // The ids of the pieces in the grid, in order.
 function getShown(html) {
-  return [...html.matchAll(/href="\/wardrobe\/(\w+)"/g)]
+  return [...html.matchAll(/href="\/wardrobe\/(\w+)[?"]/g)]
     .map((match) => match[1])
     .filter((id) => id !== 'add')
 }

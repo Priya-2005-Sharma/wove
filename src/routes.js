@@ -8,7 +8,6 @@ import Landing from './screens/Landing/Landing.jsx'
 import LogIn from './screens/LogIn/LogIn.jsx'
 import Looks from './screens/Looks/Looks.jsx'
 import NotFound from './screens/NotFound/NotFound.jsx'
-import PieceDetails from './screens/PieceDetails/PieceDetails.jsx'
 import Profile from './screens/Profile/Profile.jsx'
 import Setup from './screens/Setup/Setup.jsx'
 import SignUp from './screens/SignUp/SignUp.jsx'
@@ -37,11 +36,12 @@ export const routes = [
     Component: AppShell,
     children: [
       { path: '/home', Component: Home },
-      { path: '/wardrobe', Component: Wardrobe },
+      // ":pieceId" stands for any value, such as /wardrobe/p1, and "?" means it
+      // can be left out. One route for both keeps the grid in place while a
+      // piece opens over it.
+      { path: '/wardrobe/:pieceId?', Component: Wardrobe },
       { path: '/wardrobe/insights', Component: Insights },
       { path: '/wardrobe/add', Component: AddClothes },
-      // ":pieceId" is a placeholder for any value, such as /wardrobe/p1
-      { path: '/wardrobe/:pieceId', Component: PieceDetails },
       { path: '/studio', Component: Studio },
       { path: '/studio/looks', Component: Looks },
       { path: '/calendar', Component: Calendar },

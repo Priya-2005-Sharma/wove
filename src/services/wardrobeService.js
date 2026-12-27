@@ -15,6 +15,7 @@ import {
   STYLES,
   VARIETY,
 } from '../domain/catalog.js'
+import { findLooksWithPiece } from '../domain/outfit/findLooksWithPiece.js'
 import {
   generateLooks,
   getMissingCategories,
@@ -109,6 +110,36 @@ export async function setAvailability(pieceId, availability) {
   return copy(piece)
 }
 
+export async function renamePiece(pieceId, name) {
+  if (!name.trim()) throw new Error('A piece needs a name')
+  const piece = requireById(store.pieces, pieceId, 'piece')
+  piece.name = name.trim()
+  return copy(piece)
+}
+
+// Also removes the saved looks that need the piece. The wear history stays,
+// because it says what happened. Give the answer to restorePiece to undo it.
+export async function deletePiece(pieceId) {
+  const piece = requireById(store.pieces, pieceId, 'piece')
+  const needsPiece = ({ lookId }) =>
+    getPieceIds(requireLook(lookId)).includes(pieceId)
+
+  const deleted = {
+    piece,
+    position: store.pieces.indexOf(piece),
+    savedLooks: store.savedLooks.filter(needsPiece),
+  }
+  store.savedLooks = store.savedLooks.filter((saved) => !needsPiece(saved))
+  store.pieces = store.pieces.filter((other) => other !== piece)
+  return copy(deleted)
+}
+
+export async function restorePiece({ piece, position, savedLooks }) {
+  if (store.pieces.some(({ id }) => id === piece.id)) return
+  store.pieces.splice(position, 0, copy(piece))
+  store.savedLooks.push(...copy(savedLooks))
+}
+
 /* Occasions and weather to choose from */
 
 export async function getOccasions() {
@@ -156,6 +187,13 @@ export async function swapPiece(lookId, slot, { occasion, weather } = {}) {
   const context = createContext({ occasion, weather })
   return copy(
     swapPieceInLook(requireLook(lookId), slot, store.pieces, context),
+  )
+}
+
+// The best looks with one piece, for the person's usual occasion and weather.
+export async function getLooksWithPiece(pieceId, limit) {
+  return copy(
+    findLooksWithPiece(pieceId, store.pieces, createContext({}), limit),
   )
 }
 

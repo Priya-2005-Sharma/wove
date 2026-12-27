@@ -49,6 +49,41 @@ describe('pieces', () => {
   })
 })
 
+describe('what Piece details needs', () => {
+  it('renames a piece', async () => {
+    await service.renamePiece('p1', '  Red jumper ')
+    expect((await service.getPiece('p1')).name).toBe('Red jumper')
+    await expect(service.renamePiece('p1', ' ')).rejects.toThrow('needs a name')
+  })
+
+  it('finds looks for the usual day, and none for laundry', async () => {
+    const looks = await service.getLooksWithPiece('p1')
+    expect(looks).toHaveLength(3)
+    expect(looks.every((look) => look.slots.top.id === 'p1')).toBe(true)
+
+    await service.setAvailability('p1', 'laundry')
+    expect(await service.getLooksWithPiece('p1')).toEqual([])
+  })
+
+  it('deletes a piece with its saved looks, and brings both back', async () => {
+    const pieces = await service.getPieces()
+    const history = await service.getWearHistory()
+
+    const deleted = await service.deletePiece('p7')
+    expect(deleted.savedLooks.map((look) => look.lookId)).toEqual([SAVED])
+    expect(await service.getPiece('p7')).toBeNull()
+    expect(await service.getSavedLooks()).toHaveLength(1)
+    expect(await service.getWearHistory()).toEqual(history)
+    expect(await service.getRecommendedLooks()).not.toHaveLength(0)
+
+    await service.restorePiece(deleted)
+    // Undoing twice must not add it twice.
+    await service.restorePiece(deleted)
+    expect(await service.getPieces()).toEqual(pieces)
+    expect(await service.getSavedLooks()).toHaveLength(2)
+  })
+})
+
 describe('looks', () => {
   it('builds every look from the available pieces', async () => {
     expect(await service.getLooks()).toHaveLength(132)

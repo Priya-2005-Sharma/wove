@@ -1,13 +1,15 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import Icon from '../ui/Icon.jsx'
 import GarmentImage from './GarmentImage.jsx'
 import styles from './GarmentTile.module.css'
 
 const LONG_UNWORN = 14 // days
 
-// One piece in the wardrobe grid. Opens its details.
+// One piece in the wardrobe grid. Opens its details over the grid, so it keeps
+// the grid's filters and scroll position.
 // number: its place in the wardrobe, which stays the same however it is sorted.
 function GarmentTile({ piece, number, daysSinceWorn }) {
+  const { search } = useLocation()
   const isInLaundry = piece.availability === 'laundry'
   const isLongUnworn = !isInLaundry && daysSinceWorn >= LONG_UNWORN
 
@@ -17,7 +19,9 @@ function GarmentTile({ piece, number, daysSinceWorn }) {
 
   return (
     <Link
-      to={`/wardrobe/${piece.id}`}
+      to={{ pathname: `/wardrobe/${piece.id}`, search }}
+      state={{ isFromGrid: true }}
+      preventScrollReset
       className={`${styles.tile} ${isInLaundry ? styles.inLaundry : ''}`}
       aria-label={label}
     >
