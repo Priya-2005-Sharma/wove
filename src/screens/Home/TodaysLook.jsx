@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { createSearchParams, Link } from 'react-router'
 import Button from '../../components/ui/Button.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import IconButton from '../../components/ui/IconButton.jsx'
@@ -25,6 +25,11 @@ function TodaysLook({ home, actions }) {
   const isWorn = wornToday?.lookId === look.id
   const pieces = getLookPieces(look)
   const extras = Object.values(look.extras).filter(Boolean)
+  const studioSearch = createSearchParams({
+    look: look.id,
+    occasion: choices.occasion,
+    weather: choices.weather,
+  })
 
   function reject(reason) {
     setIsRejecting(false)
@@ -123,7 +128,7 @@ function TodaysLook({ home, actions }) {
             )}
           </div>
 
-          <Link to="/studio" className={styles.studio}>
+          <Link to={`/studio?${studioSearch}`} className={styles.studio}>
             <Icon name="studio" />
             Open Look Studio
           </Link>

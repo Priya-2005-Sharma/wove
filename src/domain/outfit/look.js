@@ -47,6 +47,13 @@ export function getLookPieces(look) {
   return SLOTS.map((slot) => look.slots[slot]).filter(Boolean)
 }
 
+// The same for looks with the same main outfit: a dress, or a top and bottom.
+export function getOutfitKey({ slots }) {
+  return [slots.dress, slots.top, slots.bottom]
+    .map((piece) => piece?.id)
+    .join()
+}
+
 // Turns an id back into a look. Gives null if the id is not in the right form,
 // or if one of its pieces is no longer in the wardrobe.
 export function findLook(lookId, pieces) {

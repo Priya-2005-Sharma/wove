@@ -1,0 +1,56 @@
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.loading {
+  padding-top: var(--space-24);
+  color: var(--color-text-muted);
+}
+
+/* Dock, canvas and panel side by side. The note goes under the canvas. */
+.studio {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 272px;
+  gap: var(--space-20) var(--space-28);
+  padding: var(--space-24) var(--space-8) 0;
+}
+
+.studio > p {
+  grid-column: 2;
+}
+
+@media (max-width: 1240px) {
+  .studio {
+    grid-template-columns: 68px minmax(0, 1fr) 240px;
+    column-gap: var(--space-24);
+  }
+}
+
+@media (max-width: 1000px) {
+  .studio {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .studio > p {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phone: the canvas comes first, then the dock and the panel */
+@media (max-width: 699px) {
+  .studio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: 0;
+  }
+
+  .studio > :nth-child(2) {
+    order: -1;
+  }
+}

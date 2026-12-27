@@ -42,10 +42,19 @@
   list-style: none;
 }
 
-.looks li {
+.looks a {
+  display: block;
   padding: var(--space-8);
   border-radius: var(--radius-frame);
   background: var(--color-panel-cell);
+}
+
+.looks a:hover {
+  background: #fff;
+}
+
+.build {
+  margin-bottom: var(--space-20);
 }
 
 .details {

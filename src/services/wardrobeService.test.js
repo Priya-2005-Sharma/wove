@@ -332,3 +332,24 @@ describe('what Home needs', () => {
     expect(await service.getMissingPieces()).toEqual(['shoes'])
   })
 })
+
+describe('getLookContext', () => {
+  it('gives the usual day, or the one asked for', async () => {
+    const usual = await service.getLookContext()
+    expect(usual).toMatchObject({ today: '2026-12-27' })
+    expect(usual.occasion.id).toBeTruthy()
+
+    const asked = await service.getLookContext({
+      occasion: 'interview',
+      weather: 'rain',
+    })
+    expect(asked.occasion.id).toBe('interview')
+    expect(asked.weather.id).toBe('rain')
+  })
+
+  it('refuses an occasion that does not exist', async () => {
+    await expect(
+      service.getLookContext({ occasion: 'nope' }),
+    ).rejects.toThrow()
+  })
+})

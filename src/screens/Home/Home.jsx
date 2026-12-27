@@ -1,10 +1,10 @@
 import ScreenHeader from '../../components/layout/ScreenHeader.jsx'
 import ChoiceMenu from '../../components/ui/ChoiceMenu.jsx'
 import Toast from '../../components/ui/Toast.jsx'
+import NoLooks from '../../components/wardrobe/NoLooks.jsx'
 import { STYLES } from '../../domain/catalog.js'
 import { usePageTitle } from '../../hooks/usePageTitle.js'
 import styles from './Home.module.css'
-import NoLooks from './NoLooks.jsx'
 import TodaysLook from './TodaysLook.jsx'
 import { useHome } from './useHome.js'
 

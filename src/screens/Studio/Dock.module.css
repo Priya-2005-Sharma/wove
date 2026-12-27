@@ -1,0 +1,81 @@
+.dock {
+  --focus-offset: 2px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+.place {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(72px, 12vh, 112px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-panel-option);
+  color: var(--color-panel-text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+
+.place:hover,
+.place[aria-pressed='true'] {
+  background: #fff;
+}
+
+.place[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--color-accent-on-panel);
+}
+
+.picture {
+  position: absolute;
+  inset: 9px;
+}
+
+.unworn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--color-accent-on-panel);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pin {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  display: flex;
+  color: var(--color-accent-on-panel);
+}
+
+/* Phone: a row under the canvas */
+@media (max-width: 699px) {
+  .dock {
+    flex-direction: row;
+    gap: var(--space-8);
+  }
+
+  .place {
+    flex: 1;
+    min-width: 0;
+    height: 74px;
+  }
+
+  .picture {
+    inset: 7px;
+  }
+
+  .unworn {
+    top: 3px;
+    right: 3px;
+    padding: 0 3px;
+    font-size: 11px;
+  }
+}

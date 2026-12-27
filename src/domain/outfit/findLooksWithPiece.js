@@ -1,3 +1,4 @@
+import { getOutfitKey } from './look.js'
 import { recommendLooks } from './recommendLooks.js'
 
 /*
@@ -10,11 +11,8 @@ export function findLooksWithPiece(pieceId, pieces, context, limit = 3) {
   const outfitsUsed = new Set()
 
   for (const look of recommendLooks(pieces, context, Infinity)) {
-    const { slots, extras } = look
-    const parts = [...Object.values(slots), ...Object.values(extras)]
-    const outfit = [slots.dress, slots.top, slots.bottom]
-      .map((piece) => piece?.id)
-      .join()
+    const parts = [...Object.values(look.slots), ...Object.values(look.extras)]
+    const outfit = getOutfitKey(look)
 
     if (!parts.some((piece) => piece?.id === pieceId)) continue
     if (outfitsUsed.has(outfit)) continue

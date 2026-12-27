@@ -1,5 +1,5 @@
-import ButtonLink from '../../components/ui/ButtonLink.jsx'
-import Icon from '../../components/ui/Icon.jsx'
+import ButtonLink from '../ui/ButtonLink.jsx'
+import Icon from '../ui/Icon.jsx'
 import styles from './NoLooks.module.css'
 
 const names = { top: 'a top', bottom: 'a bottom', shoes: 'shoes' }

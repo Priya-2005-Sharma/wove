@@ -168,6 +168,14 @@ export async function updatePreferences(changes) {
   return copy(store.preferences)
 }
 
+/*
+  Everything the outfit rules need besides the pieces, for screens where every
+  press changes the look and waiting for an answer each time would feel slow.
+*/
+export async function getLookContext({ occasion, weather } = {}) {
+  return copy(createContext({ occasion, weather }))
+}
+
 /* Looks */
 
 // Every look the available pieces can make, in no special order.

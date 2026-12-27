@@ -1,0 +1,194 @@
+.canvas {
+  /* Lets the figure measure the canvas, with cqw and cqh */
+  container-type: size;
+  height: clamp(520px, calc(100vh - 66px), 780px);
+  padding: 0;
+  overflow: hidden;
+  user-select: none;
+  perspective: 1500px;
+}
+
+/* As large as fits, both in height and beside the view buttons */
+.figure {
+  --height: min(100cqh - 124px, (100cqw - 104px) * var(--ratio));
+
+  position: absolute;
+  top: 36px;
+  bottom: 88px;
+  left: 50%;
+  width: calc(var(--height) / var(--ratio));
+  height: var(--height);
+  margin-block: auto;
+  transform: translateX(-50%);
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+.piece {
+  position: absolute;
+  z-index: var(--order);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: none;
+  cursor: grab;
+  /* A finger on a piece moves the piece and not the page */
+  touch-action: none;
+}
+
+.piece::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px dashed transparent;
+  border-radius: var(--radius-control);
+  pointer-events: none;
+  transition: border-color var(--duration-short) var(--ease-out);
+}
+
+.piece:hover::after {
+  border-color: rgba(20, 20, 21, 0.35);
+}
+
+.piece[aria-pressed='true']::after {
+  border-color: var(--color-accent-on-panel);
+}
+
+.piece:focus-visible {
+  outline-offset: 7px;
+}
+
+.dragged {
+  z-index: 9;
+  cursor: grabbing;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--duration-short) var(--ease-out);
+}
+
+.dragged .picture {
+  transform: scale(1.035);
+}
+
+.filter {
+  position: absolute;
+}
+
+/* The layers lens: tilted, with the pieces floating above each other */
+.layers {
+  transform: translateX(-50%) translateY(9%) rotateX(46deg) rotateZ(-22deg);
+  transform-style: preserve-3d;
+}
+
+.layers .piece {
+  transform: translateZ(calc(var(--order) * 34px));
+  cursor: pointer;
+}
+
+.lenses {
+  position: absolute;
+  z-index: 12;
+  top: var(--space-12);
+  left: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tools {
+  position: absolute;
+  z-index: 12;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  /* Lets a piece behind the empty part of the bar be picked up */
+  pointer-events: none;
+}
+
+.tools button {
+  pointer-events: auto;
+}
+
+.lenses .tool,
+.tools .tool {
+  color: var(--color-panel-text);
+}
+
+.lenses .tool:hover,
+.tools .tool:hover,
+.lenses .tool[aria-pressed='true'] {
+  background: #fff;
+}
+
+.tools .tool[aria-disabled='true'] {
+  background: none;
+  color: #8a8c92;
+  cursor: default;
+}
+
+.divider {
+  width: 1px;
+  margin: var(--space-12) var(--space-8);
+  background: #b9bcc2;
+}
+
+.lensText {
+  position: absolute;
+  z-index: 12;
+  top: 19px;
+  left: 66px;
+  max-width: calc(100% - 82px);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+
+.lensText span {
+  display: inline-block;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-frame);
+  background: var(--color-page);
+  color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .canvas {
+    height: clamp(460px, 56vh, 620px);
+  }
+}
+
+@media (max-width: 699px) {
+  .canvas {
+    height: clamp(320px, 46vh, 440px);
+  }
+
+  .figure {
+    --height: min(100cqh - 76px, (100cqw - 80px) * var(--ratio));
+
+    top: 14px;
+    bottom: 62px;
+    left: 54%;
+  }
+
+  .layers {
+    transform: translateX(-50%) translateY(10%) scale(0.86) rotateX(46deg)
+      rotateZ(-22deg);
+  }
+
+  .lenses {
+    left: var(--space-4);
+  }
+
+  .lensText {
+    left: 54px;
+    max-width: calc(100% - 62px);
+  }
+
+  .tools {
+    bottom: 6px;
+  }
+}

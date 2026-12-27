@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { makePiece } from '../../test/builders.js'
 import PieceDetails from './PieceDetails.jsx'
@@ -7,7 +8,11 @@ const wear = { daysSinceWorn: { knit: 3 }, timesWorn: { knit: 2 } }
 
 function render(changes) {
   const piece = makePiece({ id: 'knit', name: 'Knit', ...changes })
-  return renderToStaticMarkup(<PieceDetails piece={piece} wear={wear} />)
+  return renderToStaticMarkup(
+    <MemoryRouter>
+      <PieceDetails piece={piece} wear={wear} />
+    </MemoryRouter>,
+  )
 }
 
 // The words on the buttons, without the close button's icon.
@@ -35,6 +40,9 @@ describe('PieceDetails', () => {
     const html = render({ availability })
     expect(getButtons(html)).toEqual(buttons)
     expect(html.includes('Goes well in')).toBe(availability === 'available')
+    expect(html.includes('href="/studio?piece=knit"')).toBe(
+      availability === 'available',
+    )
   })
 
   it('says so when the piece does not exist', () => {

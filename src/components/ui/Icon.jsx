@@ -47,6 +47,33 @@ const shapes = {
   laundry: (
     <path d="M3.5 7l2 12h13l2-12M4 10c2-2 4 2 6.5 0s4 2 9.5 0" />
   ),
+  undo: <path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9" />,
+  redo: <path d="M16 5l4 4-4 4M20 9H10a5 5 0 0 0 0 10h5" />,
+  tidy: <path d="M12 4v16M5 8h14M7.5 16h9" />,
+  shuffle: (
+    <path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 4l3 3-3 3M18 14l3 3-3 3" />
+  ),
+  pin: <path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 11v5M12 8v.01" />
+    </>
+  ),
+  photo: (
+    <>
+      <rect x="4" y="5" width="16" height="14" rx="1.5" />
+      <path d="M4 16l4.5-4.5 4 4 2.5-2.5 5 4" />
+      <circle cx="15.5" cy="9" r="1.2" />
+    </>
+  ),
+  silhouette: (
+    <path
+      d="M8 4L4 8l2 3 2-1v3l-1 7h4l1-5 1 5h4l-1-7v-3l2 1 2-3-4-4c-1 1.5-2.3 2-4 2s-3-.5-4-2z"
+      fill="currentColor"
+    />
+  ),
+  layers: <path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4" />,
   previous: <path d="M15 5l-7 7 7 7" />,
   next: <path d="M9 5l7 7-7 7" />,
   swap: <path d="M5 9H18M15 5L19 9M19 15H6M9 19L5 15" />,

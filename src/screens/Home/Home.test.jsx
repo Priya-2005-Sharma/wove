@@ -2,9 +2,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { describeLastWorn } from '../../components/wardrobe/describeLastWorn.js'
+import NoLooks from '../../components/wardrobe/NoLooks.jsx'
 import { recommendLooks } from '../../domain/outfit/recommendLooks.js'
 import { makeContext, makeWardrobe } from '../../test/builders.js'
-import NoLooks from './NoLooks.jsx'
 import TodaysLook from './TodaysLook.jsx'
 
 const render = (element) =>

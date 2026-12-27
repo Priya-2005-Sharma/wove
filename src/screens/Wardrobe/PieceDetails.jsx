@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { createSearchParams, Link } from 'react-router'
 import Button from '../../components/ui/Button.jsx'
+import ButtonLink from '../../components/ui/ButtonLink.jsx'
 import Drawer from '../../components/ui/Drawer.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import { GARMENT_COLORS } from '../../components/wardrobe/garmentColors.js'
@@ -67,7 +69,18 @@ function PieceDetails({ piece, wear, actions, onClose }) {
         }}
       />
 
-      {availability === 'available' && <GoesWellIn pieceId={piece.id} />}
+      {availability === 'available' && (
+        <>
+          <ButtonLink
+            to={`/studio?${createSearchParams({ piece: piece.id })}`}
+            variant="primary"
+            className={styles.build}
+          >
+            Build around it
+          </ButtonLink>
+          <GoesWellIn pieceId={piece.id} />
+        </>
+      )}
       {availability === 'laundry' && (
         <p className={styles.quiet}>
           In the laundry, so it isn’t in any looks until it is clean again.
@@ -190,14 +203,14 @@ function GoesWellIn({ pieceId }) {
       <ul>
         {looks?.map((look) => (
           <li key={look.id}>
-            <div
-              role="img"
-              aria-label={getLookPieces(look)
+            <Link
+              to={`/studio?${createSearchParams({ look: look.id })}`}
+              aria-label={`Open in Look Studio: ${getLookPieces(look)
                 .map((piece) => piece.name)
-                .join(', ')}
+                .join(', ')}`}
             >
               <OutfitFigure look={look} extras={look.extras} isDecorative />
-            </div>
+            </Link>
           </li>
         ))}
       </ul>
