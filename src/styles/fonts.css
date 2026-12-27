@@ -1,0 +1,24 @@
+/*
+  Fonts stored in this project, so nothing loads from Google at runtime.
+  Both are variable fonts: one file covers every weight in the range shown.
+  Both are under the SIL Open Font License 1.1; the licence texts sit beside
+  the font files.
+
+  font-display: swap shows text in a fallback font until the real one is ready.
+*/
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-latin.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('../assets/fonts/oswald-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -9,3 +9,8 @@
   gap: 16px;
   text-align: center;
 }
+
+.welcome h1 {
+  font-size: var(--text-headline);
+  line-height: var(--leading-headline);
+}

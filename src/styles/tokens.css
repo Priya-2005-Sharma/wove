@@ -1,0 +1,124 @@
+/*
+  Design tokens: every shared design value, named once.
+  Values come from the approved Variant B ("Lightbox") design.
+  Use them like this: color: var(--color-text);
+*/
+
+:root {
+  /* Colours: dark surfaces, from lowest to highest */
+  --color-page: #141415;
+  --color-sidebar: #0f0f10;
+  --color-drawer: #19191b;
+  --color-raised-1: #1e1e20;
+  --color-raised-2: #232325;
+  --color-raised-3: #2b2b2e;
+  --color-hover: #2f2f33;
+  --color-selected: #34343a;
+
+  /* Colours: text on dark */
+  --color-text: #ededed;
+  --color-text-muted: #a6a6ac;
+
+  /* Colours: the light panel ("lightbox") and what sits on it */
+  --color-panel: #eceef0;
+  --color-panel-cell: #dadde0;
+  --color-panel-option: #d3d6da;
+  --color-panel-text: #141415;
+  --color-panel-text-muted: #55565b;
+
+  /* Colours: the red accent has one shade per background */
+  --color-accent: #ff5a3c;
+  --color-accent-on-panel: #d6321a;
+
+  /* Colours: errors */
+  --color-error: #ff8a7e;
+  --color-error-surface: #33201e;
+
+  /* Borders */
+  --color-line: rgba(237, 237, 237, 0.12);
+  --color-field-border: #85858b;
+  --border-line: 1px solid var(--color-line);
+  --border-field: 1px solid var(--color-field-border);
+
+  /* Typography: families */
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+
+  /* Typography: sizes */
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-heading: 18px;
+  --text-title: 36px;
+  --text-headline: 56px;
+
+  /* Typography: weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Typography: line heights */
+  --leading-body: 1.5;
+  --leading-heading: 1.35;
+  --leading-title: 1.15;
+  --leading-headline: 1.08;
+
+  /* Spacing: the number in the name is the size in pixels */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --page-padding: var(--space-32);
+  --control-height: 44px;
+
+  /* Corner radius */
+  --radius-frame: 6px;
+  --radius-control: 8px;
+  --radius-toggle: 10px;
+  --radius-panel: 12px;
+  --radius-sheet: 16px;
+  --radius-round: 50%;
+
+  /* Shadows */
+  --shadow-panel:
+    0 0 0 1px #000, 0 0 0 8px var(--color-raised-1),
+    0 0 0 9px var(--color-line);
+  --shadow-menu: 0 20px 40px rgba(0, 0, 0, 0.5);
+  /* Follows the garment's outline, so use it as: filter: var(--shadow-garment) */
+  --shadow-garment: drop-shadow(0 1px 1px rgba(20, 20, 21, 0.22))
+    drop-shadow(0 6px 7px rgba(20, 20, 21, 0.18));
+
+  /* Animation */
+  --duration-micro: 120ms;
+  --duration-short: 220ms;
+  --duration-long: 440ms;
+  --duration-pencil: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.8, 0.3);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Keyboard focus ring */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  :root {
+    --page-padding: var(--space-20);
+  }
+}
+
+/* Phone */
+@media (max-width: 699px) {
+  :root {
+    --page-padding: var(--space-16);
+    --text-title: 32px;
+    --text-headline: 36px;
+  }
+}
