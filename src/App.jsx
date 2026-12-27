@@ -1,12 +1,12 @@
-import './App.css'
+import { createBrowserRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { routes } from './routes.js'
+
+// Created once, outside the component, so it survives re-renders.
+const router = createBrowserRouter(routes)
 
 function App() {
-  return (
-    <main className="welcome">
-      <h1>Wove</h1>
-      <p>Organise your clothes, create outfits and plan what to wear.</p>
-    </main>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App

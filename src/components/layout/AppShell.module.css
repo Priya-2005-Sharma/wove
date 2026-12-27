@@ -1,0 +1,101 @@
+/* Desktop: sidebar on the left, screen on the right */
+.shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 960px;
+  padding: var(--space-20) var(--space-12);
+  background: var(--color-sidebar);
+  border-right: var(--border-line);
+}
+
+/* Pushes the button to the bottom of the sidebar */
+.add {
+  margin-top: auto;
+}
+
+.main {
+  width: 100%;
+  max-width: 1480px;
+  padding: 0 var(--page-padding) var(--space-40);
+  outline: none;
+}
+
+/* Smaller desktop */
+@media (max-width: 1240px) {
+  .shell {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+
+/* Tablet: icon-only sidebar */
+@media (max-width: 1000px) {
+  .shell {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    align-items: center;
+    padding: var(--space-20) var(--space-8);
+  }
+
+  .logo span,
+  .addLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .add {
+    padding: 0 13px;
+  }
+
+  .main {
+    padding-bottom: var(--space-32);
+  }
+}
+
+/* Phone: the sidebar box disappears; its nav and button place themselves */
+@media (max-width: 699px) {
+  .shell {
+    display: block;
+  }
+
+  .sidebar {
+    display: contents;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .add {
+    position: fixed;
+    z-index: 41;
+    top: 14px;
+    right: var(--space-16);
+    width: var(--control-height);
+    padding: 0;
+  }
+
+  .addInStudio {
+    display: none;
+  }
+
+  /* Leaves room so the bottom bar never covers the end of a screen */
+  .main {
+    padding-bottom: 132px;
+  }
+}

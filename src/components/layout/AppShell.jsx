@@ -1,0 +1,40 @@
+import { Outlet, ScrollRestoration, useMatch } from 'react-router'
+import { useFocusHeading } from '../../hooks/useFocusHeading.js'
+import ButtonLink from '../ui/ButtonLink.jsx'
+import Icon from '../ui/Icon.jsx'
+import Logo from './Logo.jsx'
+import MainNav from './MainNav.jsx'
+import SkipLink from './SkipLink.jsx'
+import styles from './AppShell.module.css'
+
+// The frame around every screen inside the app.
+function AppShell() {
+  useFocusHeading()
+
+  // On phones the design hides "Add clothes" in Look Studio to free up space.
+  const inStudio = useMatch('/studio')
+
+  return (
+    <div className={styles.shell}>
+      <SkipLink />
+      <aside className={styles.sidebar}>
+        <Logo to="/home" className={styles.logo} />
+        <MainNav />
+        <ButtonLink
+          to="/wardrobe/add"
+          className={`${styles.add} ${inStudio ? styles.addInStudio : ''}`}
+        >
+          <Icon name="plus" />
+          <span className={styles.addLabel}>Add clothes</span>
+        </ButtonLink>
+      </aside>
+      <main className={styles.main} id="main" tabIndex={-1}>
+        {/* The current screen appears here */}
+        <Outlet />
+      </main>
+      <ScrollRestoration />
+    </div>
+  )
+}
+
+export default AppShell

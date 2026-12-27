@@ -1,0 +1,21 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-24);
+  min-height: 76px;
+  padding: var(--space-16) 0;
+}
+
+.header h1 {
+  outline: none;
+}
+
+/* Phone: room on the right for the floating "Add clothes" button */
+@media (max-width: 699px) {
+  .header {
+    min-height: 72px;
+    padding: var(--space-16) 56px var(--space-12) 0;
+  }
+}

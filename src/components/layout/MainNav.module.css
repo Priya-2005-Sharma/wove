@@ -1,0 +1,111 @@
+/* Desktop: a column of icons with labels */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-20);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--control-height);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--duration-short) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.link[aria-current='page'] {
+  background: var(--color-raised-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+}
+
+.icon svg {
+  display: block;
+}
+
+/* Tablet: icons only. Labels leave the screen but screen readers keep them */
+@media (max-width: 1000px) {
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Phone: a bar fixed to the bottom of the screen */
+@media (max-width: 699px) {
+  .nav {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: row;
+    margin: 0;
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+    background: var(--color-sidebar);
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+
+  .link {
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 3px;
+    min-height: 54px;
+    padding: 0;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  /* Brings the labels back, under the icons */
+  .label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .link[aria-current='page'] {
+    background: none;
+    box-shadow: none;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    height: 24px;
+  }
+
+  .link[aria-current='page'] .icon {
+    color: var(--color-accent);
+  }
+
+  /* Look Studio: a round button lifted out of the bar */
+  .raised .icon,
+  .raised[aria-current='page'] .icon {
+    width: 54px;
+    height: 54px;
+    margin-top: -26px;
+    border-radius: var(--radius-round);
+    background: var(--color-text);
+    box-shadow: 0 0 0 6px var(--color-sidebar);
+    color: var(--color-page);
+  }
+
+  .raised[aria-current='page'] .icon {
+    background: var(--color-accent);
+  }
+}
