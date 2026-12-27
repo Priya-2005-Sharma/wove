@@ -224,3 +224,70 @@ describe('wear history and feedback', () => {
     ).rejects.toThrow('Unknown reason: null')
   })
 })
+
+describe('what Home needs', () => {
+  const BEST = 'top:p1|bottom:p4|layer:-|shoes:p9'
+  const office = { occasion: 'office', weather: 'cool' }
+
+  it('swaps one piece for the chosen occasion and weather', async () => {
+    const swapped = await service.swapPiece(BEST, 'shoes', office)
+    expect(swapped.id).toBe('top:p1|bottom:p4|layer:-|shoes:p10')
+    expect(swapped.reasons[0].text).toContain('the office')
+  })
+
+  it('counts the days since each piece was worn', async () => {
+    const days = await service.getDaysSinceWornByPiece()
+    expect(days).toMatchObject({ p1: 3, p3: 1, p5: 41 })
+    expect(days).not.toHaveProperty('p12')
+  })
+
+  it('logs what is worn today, and can take it back', async () => {
+    expect(await service.getWornToday()).toBeNull()
+    const entry = await service.logWear(BEST, 'office')
+    expect((await service.getWornToday()).lookId).toBe(BEST)
+    expect((await service.getDaysSinceWornByPiece()).p1).toBe(0)
+
+    await service.removeWear(entry.id)
+    expect(await service.getWornToday()).toBeNull()
+    expect((await service.getDaysSinceWornByPiece()).p1).toBe(3)
+  })
+
+  it('logs the bag that was worn with a look', async () => {
+    await service.logWear(BEST, 'office', ['p11'])
+    expect((await service.getDaysSinceWornByPiece()).p11).toBe(0)
+    await expect(service.logWear(BEST, 'office', ['nope'])).rejects.toThrow(
+      'Unknown piece: nope',
+    )
+  })
+
+  it('never gives two entries the same id after one is removed', async () => {
+    const first = await service.logWear(BEST, 'office')
+    const second = await service.logWear(SAVED, 'office')
+    await service.removeWear(first.id)
+    const third = await service.logWear(BEST, 'office')
+    expect(third.id).not.toBe(second.id)
+  })
+
+  it('brings a rejected look back when the feedback is removed', async () => {
+    const getIds = async () =>
+      (await service.getRecommendedLooks(office)).map((look) => look.id)
+    const before = await getIds()
+    const entry = await service.addFeedback({
+      lookId: BEST,
+      reaction: 'rejected',
+      reason: 'notToday',
+      ...office,
+    })
+    expect(await getIds()).not.toContain(BEST)
+    await service.removeFeedback(entry.id)
+    expect(await getIds()).toEqual(before)
+  })
+
+  it('says which pieces are missing', async () => {
+    expect(await service.getMissingPieces()).toEqual([])
+    for (const id of ['p9', 'p10', 'p13']) {
+      await service.setAvailability(id, 'laundry')
+    }
+    expect(await service.getMissingPieces()).toEqual(['shoes'])
+  })
+})

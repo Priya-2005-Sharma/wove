@@ -15,9 +15,14 @@ import {
   STYLES,
   VARIETY,
 } from '../domain/catalog.js'
-import { generateLooks } from '../domain/outfit/generateLooks.js'
+import {
+  generateLooks,
+  getMissingCategories,
+} from '../domain/outfit/generateLooks.js'
 import { findLook, getLookPieces } from '../domain/outfit/look.js'
 import { recommendLooks } from '../domain/outfit/recommendLooks.js'
+import { getDaysSinceWorn } from '../domain/outfit/scoreLook.js'
+import { swapPiece as swapPieceInLook } from '../domain/outfit/swapPiece.js'
 
 const store = {
   pieces: copy(mockPieces),
@@ -53,6 +58,35 @@ function requireById(list, id, name) {
   const found = list.find((item) => item.id === id)
   if (!found) throw new Error(`Unknown ${name}: ${id}`)
   return found
+}
+
+// The next id in a list, such as "w7" after "w6". It looks at the highest number
+// and not the length, because entries can be removed.
+function getNextId(letter, entries) {
+  const numbers = entries.map((entry) => Number(entry.id.slice(1)))
+  return `${letter}${Math.max(0, ...numbers) + 1}`
+}
+
+// Everything the outfit rules need to know besides the pieces. Without an
+// occasion or weather, it uses the person's usual ones.
+function createContext({ occasion, weather }) {
+  const { preferences, wearHistory, feedback } = store
+  return {
+    occasion: requireById(
+      mockOccasions,
+      occasion ?? preferences.preferredOccasions[0],
+      'occasion',
+    ),
+    weather: requireById(
+      mockWeather,
+      weather ?? preferences.usualWeather,
+      'weather',
+    ),
+    preferences,
+    wearHistory,
+    feedback,
+    today: getToday(),
+  }
 }
 
 /* Pieces */
@@ -111,26 +145,23 @@ export async function getLooks() {
 }
 
 // The best looks first, each with its score, reasons, bag and accessory.
-// Without an occasion or weather, it uses the person's usual ones.
 export async function getRecommendedLooks({ occasion, weather, limit } = {}) {
-  const { preferences, wearHistory, feedback } = store
-  const context = {
-    occasion: requireById(
-      mockOccasions,
-      occasion ?? preferences.preferredOccasions[0],
-      'occasion',
-    ),
-    weather: requireById(
-      mockWeather,
-      weather ?? preferences.usualWeather,
-      'weather',
-    ),
-    preferences,
-    wearHistory,
-    feedback,
-    today: getToday(),
-  }
+  const context = createContext({ occasion, weather })
   return copy(recommendLooks(store.pieces, context, limit))
+}
+
+// The same look with the next piece in one slot, scored again. Gives null when
+// the wardrobe has nothing else for that slot.
+export async function swapPiece(lookId, slot, { occasion, weather } = {}) {
+  const context = createContext({ occasion, weather })
+  return copy(
+    swapPieceInLook(requireLook(lookId), slot, store.pieces, context),
+  )
+}
+
+// The categories that stop any look from being made, such as ['shoes'].
+export async function getMissingPieces() {
+  return getMissingCategories(store.pieces)
 }
 
 /* Saved looks */
@@ -160,12 +191,37 @@ export async function getWearHistory() {
   return copy(store.wearHistory)
 }
 
-export async function logWear(lookId, occasion) {
+// Whole days since each piece was worn, such as { p1: 3 }. Pieces that were
+// never worn are left out.
+export async function getDaysSinceWornByPiece() {
+  const context = { wearHistory: store.wearHistory, today: getToday() }
+  const days = store.pieces.map((piece) => [
+    piece.id,
+    getDaysSinceWorn(piece, context),
+  ])
+  return Object.fromEntries(days.filter(([, count]) => count !== Infinity))
+}
+
+// Today's entry, or null if nothing is logged for today yet.
+export async function getWornToday() {
+  const today = getToday()
+  return copy(
+    store.wearHistory.findLast((entry) => entry.wornOn === today) ?? null,
+  )
+}
+
+export async function removeWear(entryId) {
+  store.wearHistory = store.wearHistory.filter((entry) => entry.id !== entryId)
+}
+
+// extraIds: the bag and accessory worn with the look, which are not in its id.
+export async function logWear(lookId, occasion, extraIds = []) {
+  for (const id of extraIds) requireById(store.pieces, id, 'piece')
   requireById(mockOccasions, occasion, 'occasion')
   const entry = {
-    id: `w${store.wearHistory.length + 1}`,
+    id: getNextId('w', store.wearHistory),
     lookId,
-    pieceIds: getPieceIds(requireLook(lookId)),
+    pieceIds: [...getPieceIds(requireLook(lookId)), ...extraIds],
     occasion,
     wornOn: getToday(),
   }
@@ -196,7 +252,7 @@ export async function addFeedback({
   requireById(mockOccasions, occasion, 'occasion')
   requireById(mockWeather, weather, 'weather')
   const entry = {
-    id: `f${store.feedback.length + 1}`,
+    id: getNextId('f', store.feedback),
     lookId,
     pieceIds: getPieceIds(requireLook(lookId)),
     reaction,
@@ -207,4 +263,8 @@ export async function addFeedback({
   }
   store.feedback.push(entry)
   return copy(entry)
+}
+
+export async function removeFeedback(entryId) {
+  store.feedback = store.feedback.filter((entry) => entry.id !== entryId)
 }

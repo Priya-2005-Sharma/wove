@@ -1,0 +1,18 @@
+.button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--color-raised-3);
+}

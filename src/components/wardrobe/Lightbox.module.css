@@ -36,7 +36,7 @@
   On the stage the height is fixed, so the figure's width follows from it.
   Naming both classes makes this rule win over the figure's own width.
 */
-.lightbox.stage > * {
+.lightbox.stage > :first-child {
   width: auto;
   height: 100%;
 }

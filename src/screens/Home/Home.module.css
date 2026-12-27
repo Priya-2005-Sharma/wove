@@ -1,0 +1,22 @@
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.loading {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 699px) {
+  /* A column, so TodaysLook can put its parts in a different order */
+  .home {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The header leaves room for "Add clothes", but only the title needs it */
+  .choices {
+    margin-right: -56px;
+  }
+}

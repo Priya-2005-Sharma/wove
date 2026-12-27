@@ -28,7 +28,46 @@ const shapes = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  previous: <path d="M15 5l-7 7 7 7" />,
+  next: <path d="M9 5l7 7-7 7" />,
+  swap: <path d="M5 9H18M15 5L19 9M19 15H6M9 19L5 15" />,
+  heart: (
+    <path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" />
+  ),
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  alert: <path d="M12 5v8M12 18v.01" />,
+  occasion: (
+    <>
+      <rect x="4" y="8" width="16" height="11" rx="1.5" />
+      <path d="M9 8V5.5h6V8M4 13h16" />
+    </>
+  ),
+  palette: (
+    <>
+      <circle cx="9" cy="9.5" r="5" />
+      <circle cx="15" cy="9.5" r="5" />
+      <circle cx="12" cy="14.5" r="5" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
+  cold: <path d="M12 4v16M5 8l14 8M19 8L5 16" />,
+  cool: (
+    <path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h7" />
+  ),
+  rain: (
+    <path d="M7 14a4 4 0 1 1 1-7.8A5 5 0 0 1 17.5 8 3 3 0 0 1 17 14zM8 17l-1 3M12.5 17l-1 3M17 17l-1 3" />
+  ),
+  hot: <path d="M10 13.5V6a2 2 0 1 1 4 0v7.5a4 4 0 1 1-4 0zM12 10v7" />,
 }
+
+// Warm weather uses the same sun as Home.
+shapes.warm = shapes.home
 
 // Hidden from screen readers: the text beside or inside the link names it.
 function Icon({ name }) {

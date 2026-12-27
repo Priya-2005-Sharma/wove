@@ -231,7 +231,7 @@ export function getAverageFormality(pieces) {
 }
 
 // Infinity means the piece has never been worn.
-function getDaysSinceWorn(piece, { wearHistory, today }) {
+export function getDaysSinceWorn(piece, { wearHistory, today }) {
   const days = wearHistory
     .filter((entry) => entry.pieceIds.includes(piece.id))
     .map((entry) => daysBetween(entry.wornOn, today))

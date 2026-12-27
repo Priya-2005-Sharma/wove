@@ -1,0 +1,13 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px var(--space-20) 60px;
+  text-align: center;
+}
+
+.empty p {
+  color: var(--color-text-muted);
+}
