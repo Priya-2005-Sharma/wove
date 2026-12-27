@@ -2,6 +2,7 @@
   /* The options measure their position from here */
   position: relative;
   display: flex;
+  flex-wrap: wrap;
 }
 
 .option {
@@ -47,6 +48,7 @@
 /* Phone: the bar reaches both screen edges and scrolls sideways */
 @media (max-width: 699px) {
   .bar {
+    flex-wrap: nowrap;
     max-width: calc(100% + 2 * var(--page-padding));
     margin: 0 calc(-1 * var(--page-padding));
     padding: 0 var(--space-8);

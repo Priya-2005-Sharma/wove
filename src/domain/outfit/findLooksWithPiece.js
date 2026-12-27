@@ -1,4 +1,4 @@
-import { getOutfitKey } from './look.js'
+import { keepOnePerOutfit } from './look.js'
 import { recommendLooks } from './recommendLooks.js'
 
 /*
@@ -7,17 +7,10 @@ import { recommendLooks } from './recommendLooks.js'
   bottom), so the answer is not the same clothes with other shoes.
 */
 export function findLooksWithPiece(pieceId, pieces, context, limit = 3) {
-  const found = []
-  const outfitsUsed = new Set()
-
-  for (const look of recommendLooks(pieces, context, Infinity)) {
-    const parts = [...Object.values(look.slots), ...Object.values(look.extras)]
-    const outfit = getOutfitKey(look)
-
-    if (!parts.some((piece) => piece?.id === pieceId)) continue
-    if (outfitsUsed.has(outfit)) continue
-    outfitsUsed.add(outfit)
-    found.push(look)
-  }
-  return found.slice(0, limit)
+  const found = recommendLooks(pieces, context, Infinity).filter((look) =>
+    [...Object.values(look.slots), ...Object.values(look.extras)].some(
+      (piece) => piece?.id === pieceId,
+    ),
+  )
+  return keepOnePerOutfit(found).slice(0, limit)
 }

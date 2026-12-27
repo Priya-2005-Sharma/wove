@@ -353,3 +353,19 @@ describe('getLookContext', () => {
     ).rejects.toThrow()
   })
 })
+
+describe('browseLooks', () => {
+  it('gives the looks for a list or an occasion', async () => {
+    const saved = await service.browseLooks('saved')
+    expect(saved[0].id).toBe('top:p1|bottom:p6|layer:-|shoes:p10')
+    expect(saved[1].id).toBe(SAVED)
+
+    for (const filter of ['all', 'forgotten', 'interview']) {
+      expect(await service.browseLooks(filter)).not.toHaveLength(0)
+    }
+  })
+
+  it('refuses a filter that does not exist', async () => {
+    await expect(service.browseLooks('nope')).rejects.toThrow()
+  })
+})

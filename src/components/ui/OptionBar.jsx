@@ -5,7 +5,8 @@ import styles from './OptionBar.module.css'
 /*
   A row of icons to choose one from. Only the chosen one shows its name, which
   saves room; the others have a tooltip, and screen readers hear every name.
-  options: [{ id, label, icon }]
+  Options without an icon always show their name.
+  options: [{ id, label, icon? }]
 */
 function OptionBar({ name, value, options, onChange }) {
   const barRef = useRef(null)
@@ -28,11 +29,11 @@ function OptionBar({ name, value, options, onChange }) {
           className={styles.option}
           aria-pressed={id === value}
           aria-label={label}
-          title={label}
+          title={icon && label}
           onClick={() => onChange(id)}
         >
-          <Icon name={icon} />
-          {id === value && label}
+          {icon && <Icon name={icon} />}
+          {(!icon || id === value) && label}
         </button>
       ))}
     </div>

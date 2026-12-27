@@ -15,6 +15,7 @@ import {
   STYLES,
   VARIETY,
 } from '../domain/catalog.js'
+import { browseLooks as browseLooksIn } from '../domain/outfit/browseLooks.js'
 import { findLooksWithPiece } from '../domain/outfit/findLooksWithPiece.js'
 import {
   generateLooks,
@@ -187,6 +188,14 @@ export async function getLooks() {
 export async function getRecommendedLooks({ occasion, weather, limit } = {}) {
   const context = createContext({ occasion, weather })
   return copy(recommendLooks(store.pieces, context, limit))
+}
+
+// The looks for one filter: 'all', 'saved', 'forgotten' or an occasion's id.
+export async function browseLooks(filter) {
+  const isList = ['all', 'saved', 'forgotten'].includes(filter)
+  const context = createContext({ occasion: isList ? undefined : filter })
+  const show = isList ? filter : 'occasion'
+  return copy(browseLooksIn(show, store.pieces, context, store.savedLooks))
 }
 
 // The same look with the next piece in one slot, scored again. Gives null when

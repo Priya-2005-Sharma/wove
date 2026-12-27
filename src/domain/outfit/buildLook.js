@@ -3,7 +3,7 @@ import {
   createLook,
   findLook,
   getLookPieces,
-  getOutfitKey,
+  keepOnePerOutfit,
 } from './look.js'
 import { pickExtras } from './pickExtras.js'
 import { recommendLooks } from './recommendLooks.js'
@@ -143,11 +143,7 @@ function rankWithPins(look, pins, pieces, context) {
 */
 export function getNextLook(look, pins, pieces, context) {
   const ranked = rankWithPins(look, pins, pieces, context)
-  const isFirstOfItsOutfit = (other, index) =>
-    ranked.findIndex((item) => getOutfitKey(item) === getOutfitKey(other)) ===
-    index
-
-  const varied = ranked.filter(isFirstOfItsOutfit)
+  const varied = keepOnePerOutfit(ranked)
   const looks = (varied.length > 1 ? varied : ranked).slice(0, LOOKS_TO_BROWSE)
   // Without the current look in the list, the position is -1 and it starts at 0.
   const position = looks.findIndex((other) => other.id === look.id)

@@ -48,10 +48,21 @@ export function getLookPieces(look) {
 }
 
 // The same for looks with the same main outfit: a dress, or a top and bottom.
-export function getOutfitKey({ slots }) {
+function getOutfitKey({ slots }) {
   return [slots.dress, slots.top, slots.bottom]
     .map((piece) => piece?.id)
     .join()
+}
+
+// Keeps the first look of each main outfit, so the best one in a sorted list.
+export function keepOnePerOutfit(looks) {
+  const seen = new Set()
+  return looks.filter((look) => {
+    const key = getOutfitKey(look)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }
 
 // Turns an id back into a look. Gives null if the id is not in the right form,
