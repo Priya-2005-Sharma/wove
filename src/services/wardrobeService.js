@@ -10,6 +10,7 @@ import { mockOccasions, mockWeather } from '../data/mock/occasions.js'
 import { mockPieces } from '../data/mock/pieces.js'
 import { mockPreferences } from '../data/mock/preferences.js'
 import { mockSamples } from '../data/mock/samples.js'
+import { mockExampleLooks, mockStarterIds } from '../data/mock/starters.js'
 import {
   AVAILABILITY,
   COMFORT,
@@ -274,6 +275,70 @@ export async function getProfile() {
     learning: readLearning(store.pieces, context),
     pieceCount: store.pieces.length,
   })
+}
+
+/* Setup */
+
+/*
+  Everything Setup asks about:
+    occasions, styles  [{ id, label, look }], with an example look
+    weatherOptions
+    pieces             the clothes to start with
+*/
+export async function getSetup() {
+  const withLook = (kind, id, label) => ({
+    id,
+    label,
+    look: findLook(mockExampleLooks[kind][id], mockPieces),
+  })
+  return copy({
+    occasions: mockOccasions.map(({ id, label, phrase }) => ({
+      ...withLook('occasions', id, label),
+      phrase,
+    })),
+    styles: Object.entries(STYLES).map(([id, { label }]) =>
+      withLook('styles', id, label),
+    ),
+    weatherOptions: mockWeather,
+    pieces: mockStarterIds.map((id) => requireById(mockPieces, id, 'piece')),
+  })
+}
+
+/*
+  Starts a new wardrobe with the answers from Setup. It replaces the clothes and
+  everything about them. pieceIds may be empty, for someone who adds their own.
+  Gives how many outfits the clothes can make.
+*/
+export async function finishSetup({
+  occasions,
+  style,
+  avoidedColors,
+  weather,
+  pieceIds,
+}) {
+  if (occasions.length === 0) throw new Error('Setup needs an occasion')
+  for (const id of occasions) requireById(mockOccasions, id, 'occasion')
+  requireById(mockWeather, weather, 'weather')
+  if (!STYLES[style]) throw new Error(`Unknown style: ${style}`)
+  const pieces = pieceIds.map((id) => requireById(mockPieces, id, 'piece'))
+
+  Object.assign(store, {
+    pieces: copy(pieces),
+    preferences: {
+      ...copy(mockPreferences),
+      preferredOccasions: [...occasions],
+      preferredColors: [],
+      avoidedColors: [...avoidedColors],
+      usualWeather: weather,
+      style,
+    },
+    savedLooks: [],
+    plans: [],
+    wearHistory: [],
+    feedback: [],
+  })
+  announceChange()
+  return (await browseLooks('all')).length
 }
 
 /* Everything at once */

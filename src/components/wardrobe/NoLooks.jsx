@@ -16,7 +16,7 @@ function NoLooks({ missing }) {
       <p>
         {needs
           ? 'Clothes in the laundry do not count until they are back.'
-          : 'You have turned down every look your clothes can make.'}
+          : 'You turned down the rest, or they have a colour you never wear.'}
       </p>
       <ButtonLink to="/wardrobe/add" variant="primary">
         <Icon name="plus" />

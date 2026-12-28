@@ -332,6 +332,70 @@ describe('profile', () => {
   })
 })
 
+describe('setup', () => {
+  const answers = {
+    occasions: ['date', 'office'],
+    style: 'tailored',
+    avoidedColors: ['olive'],
+    weather: 'warm',
+    pieceIds: ['p2', 'p4', 'p9'],
+  }
+
+  it('offers an example look for every occasion and style', async () => {
+    const { occasions, styles, pieces } = await service.getSetup()
+    expect(occasions).toHaveLength(7)
+    expect(styles).toHaveLength(3)
+    for (const { look } of [...occasions, ...styles]) {
+      expect(look).not.toBeNull()
+    }
+    expect(pieces).toHaveLength(6)
+  })
+
+  it('starts a new wardrobe with the answers', async () => {
+    expect(await service.finishSetup(answers)).toBe(1)
+    expect(await service.getPieces()).toHaveLength(3)
+    expect(await service.getPreferences()).toMatchObject({
+      preferredOccasions: ['date', 'office'],
+      preferredColors: [],
+      avoidedColors: ['olive'],
+      usualWeather: 'warm',
+      style: 'tailored',
+    })
+    for (const load of ['getSavedLooks', 'getPlans', 'getWearHistory']) {
+      expect(await service[load]()).toEqual([])
+    }
+    await expect(service.getYourWeek()).resolves.toBeTruthy()
+  })
+
+  it('finds a first look for every occasion, weather and style', async () => {
+    const { occasions, styles, weatherOptions } = await service.getSetup()
+    for (const { id: occasion } of occasions) {
+      for (const { id: weather } of weatherOptions) {
+        for (const { id: style } of styles) {
+          const chosen = { ...answers, occasions: [occasion], weather, style }
+          await service.finishSetup(chosen)
+          const looks = await service.getRecommendedLooks()
+          expect(looks, `${occasion}, ${weather}, ${style}`).toHaveLength(1)
+        }
+      }
+    }
+  })
+
+  it('counts no look in a colour that is never worn', async () => {
+    const avoidedColors = ['white']
+    expect(await service.finishSetup({ ...answers, avoidedColors })).toBe(0)
+  })
+
+  it('can start empty, but not without an occasion', async () => {
+    await expect(
+      service.finishSetup({ ...answers, occasions: [] }),
+    ).rejects.toThrow('occasion')
+    expect(await service.getPieces()).toHaveLength(21)
+    expect(await service.finishSetup({ ...answers, pieceIds: [] })).toBe(0)
+    expect(await service.getPieces()).toEqual([])
+  })
+})
+
 describe('saved looks', () => {
   it('saves a look once, however often it is asked', async () => {
     await service.saveLook(NEW_LOOK)

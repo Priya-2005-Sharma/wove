@@ -1,4 +1,11 @@
-import { Outlet, ScrollRestoration, useMatch } from 'react-router'
+import { useEffect } from 'react'
+import {
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useMatch,
+  useNavigate,
+} from 'react-router'
 import { useFocusHeading } from '../../hooks/useFocusHeading.js'
 import ButtonLink from '../ui/ButtonLink.jsx'
 import Icon from '../ui/Icon.jsx'
@@ -14,6 +21,17 @@ import styles from './AppShell.module.css'
 function AppShell() {
   useFocusHeading()
   const { week, toast, closeToast, plan, say } = useYourWeek()
+
+  // Setup is outside this frame, so it sends its message along with the address.
+  // Removing it again stops a reload from repeating it.
+  const { pathname, search, state } = useLocation()
+  const navigate = useNavigate()
+  const message = state?.message
+  useEffect(() => {
+    if (!message) return
+    say(message)
+    navigate({ pathname, search }, { replace: true })
+  }, [message, say, navigate, pathname, search])
 
   // On phones the design hides "Add clothes" in Look Studio to free up space.
   const inStudio = useMatch('/studio')

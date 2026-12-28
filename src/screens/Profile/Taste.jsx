@@ -1,4 +1,4 @@
-import { GARMENT_COLORS } from '../../components/wardrobe/garmentColors.js'
+import ColorDot from '../../components/wardrobe/ColorDot.jsx'
 import OutfitFigure from '../../components/wardrobe/OutfitFigure.jsx'
 import PencilRing from '../../components/wardrobe/PencilRing.jsx'
 import { COLORS, STYLES } from '../../domain/catalog.js'
@@ -71,14 +71,10 @@ function Taste({ preferences, examples, actions }) {
               <button
                 key={color}
                 type="button"
-                className={styles[taste]}
                 aria-label={`${COLORS[color].label}: ${TASTES[taste].spoken}`}
                 onClick={() => actions.changeColor(color)}
               >
-                <span
-                  className={styles.dot}
-                  style={{ '--dot': GARMENT_COLORS[color] }}
-                />
+                <ColorDot color={color} taste={taste} />
                 {COLORS[color].label}
                 <span className={styles.taste}>{TASTES[taste].label}</span>
               </button>
