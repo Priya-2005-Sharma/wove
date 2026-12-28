@@ -32,6 +32,8 @@ import { findLook, getLookPieces } from '../domain/outfit/look.js'
 import { recommendLooks } from '../domain/outfit/recommendLooks.js'
 import { getDaysSinceWorn } from '../domain/outfit/scoreLook.js'
 import { swapPiece as swapPieceInLook } from '../domain/outfit/swapPiece.js'
+import { countWears } from '../domain/wardrobe/countWears.js'
+import { readInsights } from '../domain/wardrobe/readInsights.js'
 
 const store = {
   pieces: copy(mockPieces),
@@ -334,11 +336,25 @@ export async function getDaysSinceWornByPiece() {
 // How often each piece was worn, such as { p1: 2 }. Pieces that were never worn
 // are left out.
 export async function getTimesWornByPiece() {
-  const times = {}
-  for (const id of store.wearHistory.flatMap((entry) => entry.pieceIds)) {
-    times[id] = (times[id] ?? 0) + 1
-  }
-  return times
+  return countWears(store.wearHistory)
+}
+
+/*
+  What Insights shows: see readInsights. New looks are counted for the occasions
+  the person dresses for, in any weather. It also gives "missing", the categories
+  that stop any look from being made.
+*/
+export async function getInsights() {
+  const situations = store.preferences.preferredOccasions.flatMap((id) =>
+    mockWeather.map((weather) => ({
+      occasion: requireById(mockOccasions, id, 'occasion'),
+      weather,
+    })),
+  )
+  return copy({
+    ...readInsights(store.pieces, createContext({}), situations),
+    missing: getMissingCategories(store.pieces),
+  })
 }
 
 // Today's entry, or null if nothing is logged for today yet.

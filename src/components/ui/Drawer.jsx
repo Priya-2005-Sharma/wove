@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import styles from './Drawer.module.css'
 import IconButton from './IconButton.jsx'
 
@@ -12,16 +12,23 @@ import IconButton from './IconButton.jsx'
   onClose: runs after any way of closing. It should take the drawer off the page
 */
 function Drawer({ ref, label, title, onClose, children }) {
+  // The browser can send its message about closing twice. Acting on both would
+  // go back two pages.
+  const hasClosed = useRef(false)
+
   useLayoutEffect(() => {
     const dialog = ref.current
     dialog.showModal()
+    hasClosed.current = false
     // For when the drawer leaves the page while open, as with the back button.
     return () => dialog.close()
   }, [ref])
 
   function handleClose({ currentTarget: dialog }) {
     // The message arrives late: by then the drawer may be open again or gone.
-    if (!dialog.open && dialog.isConnected) onClose()
+    if (dialog.open || !dialog.isConnected || hasClosed.current) return
+    hasClosed.current = true
+    onClose()
   }
 
   // The content covers the whole dialog, so a click on the dialog itself can

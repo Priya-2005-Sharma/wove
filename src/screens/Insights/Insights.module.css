@@ -1,0 +1,13 @@
+.quiet {
+  color: var(--color-text-muted);
+}
+
+.note {
+  margin: var(--space-32) var(--space-8) 0;
+}
+
+@media (max-width: 699px) {
+  .note {
+    margin-inline: 0;
+  }
+}

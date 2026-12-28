@@ -1,5 +1,4 @@
 import { Link, useSearchParams } from 'react-router'
-import ButtonLink from '../../components/ui/ButtonLink.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import OptionBar from '../../components/ui/OptionBar.jsx'
 import GarmentTile from '../../components/wardrobe/GarmentTile.jsx'
@@ -11,6 +10,7 @@ import {
   filterPieces,
   sortPieces,
 } from '../../domain/wardrobe/arrangePieces.js'
+import EmptyWardrobe from './EmptyWardrobe.jsx'
 import styles from './Wardrobe.module.css'
 
 const filters = [
@@ -61,20 +61,7 @@ function PieceBrowser({ pieces, wear }) {
     )
   }
 
-  if (pieces.length === 0) {
-    return (
-      <div className={styles.empty}>
-        <h2>Your wardrobe is empty</h2>
-        <p className={styles.quiet}>
-          Start with a top, a bottom and shoes to get your first look.
-        </p>
-        <ButtonLink to="/wardrobe/add" variant="primary">
-          <Icon name="plus" />
-          Add clothes
-        </ButtonLink>
-      </div>
-    )
-  }
+  if (pieces.length === 0) return <EmptyWardrobe />
 
   const shown = sortPieces(filterPieces(pieces, show), order, wear)
 

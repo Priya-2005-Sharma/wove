@@ -1,0 +1,134 @@
+.findings {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: var(--space-32);
+  margin: var(--space-40) var(--space-8) 0;
+}
+
+.findings section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.number {
+  margin-right: var(--space-8);
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: var(--weight-medium);
+}
+
+.quiet {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.pairings ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-8);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pairings li a {
+  display: block;
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-panel-cell);
+}
+
+.pairings li a:hover {
+  background: var(--color-highlight);
+}
+
+.pairings li .worn {
+  background: var(--color-raised-3);
+}
+
+/* Only the picture fades, so the keyboard focus ring stays clear */
+.worn > * {
+  opacity: 0.45;
+}
+
+.wearIt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  max-width: 100%;
+  border-radius: var(--radius-control);
+  color: inherit;
+}
+
+.cell {
+  display: grid;
+  /* Keeps a tall garment inside the cell */
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  flex: 0 1 104px;
+  width: 104px;
+  height: 120px;
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-panel-cell);
+}
+
+.wearIt:hover .cell {
+  background: var(--color-highlight);
+}
+
+.addition {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+}
+
+.idea {
+  position: relative;
+  color: var(--color-text-muted);
+}
+
+.idea svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.dot {
+  position: absolute;
+  right: -4px;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-round);
+  box-shadow:
+    0 0 0 3px var(--color-text),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.gain {
+  font-size: 24px;
+  font-weight: var(--weight-medium);
+}
+
+/* The pairings get a row of their own */
+@media (max-width: 1240px) {
+  .findings {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .findings .pairings {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 699px) {
+  .findings {
+    grid-template-columns: minmax(0, 1fr);
+    margin: var(--space-28) 0 0;
+  }
+}

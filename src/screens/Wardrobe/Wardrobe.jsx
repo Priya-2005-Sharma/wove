@@ -1,10 +1,10 @@
-import { NavLink, useLocation, useNavigate, useParams } from 'react-router'
-import ScreenHeader from '../../components/layout/ScreenHeader.jsx'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import Toast from '../../components/ui/Toast.jsx'
 import { usePageTitle } from '../../hooks/usePageTitle.js'
 import PieceBrowser from './PieceBrowser.jsx'
 import PieceDetails from './PieceDetails.jsx'
 import { useWardrobe } from './useWardrobe.js'
+import WardrobeHeader from './WardrobeHeader.jsx'
 import styles from './Wardrobe.module.css'
 
 // Every piece. An address with a piece in it, such as /wardrobe/p1, also opens
@@ -29,15 +29,7 @@ function Wardrobe() {
 
   return (
     <>
-      <ScreenHeader title="Wardrobe">
-        <nav className={styles.views} aria-label="Wardrobe views">
-          {/* "end" stops Pieces from also matching /wardrobe/insights */}
-          <NavLink to="/wardrobe" end>
-            Pieces
-          </NavLink>
-          <NavLink to="/wardrobe/insights">Insights</NavLink>
-        </nav>
-      </ScreenHeader>
+      <WardrobeHeader />
 
       {hasFailed && (
         <p role="alert">Your wardrobe could not load. Please reload the page.</p>

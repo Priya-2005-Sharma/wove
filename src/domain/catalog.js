@@ -96,6 +96,9 @@ export const REJECTION_REASONS = {
 // From this many days on, a piece counts as unworn for long.
 export const LONG_UNWORN = 14
 
+// A piece worn fewer times than this counts as rarely worn.
+export const RARELY_WORN = 3
+
 // How a worn look felt. warmthShift: how much warmer the next looks should be.
 export const COMFORT = {
   cold: { label: 'Too cold', warmthShift: 1 },

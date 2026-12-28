@@ -458,3 +458,28 @@ describe('toggleWornToday', () => {
     expect(await service.getWearHistory()).toHaveLength(countBefore)
   })
 })
+
+describe('what Insights needs', () => {
+  it('works out the sample wardrobe from its wear history', async () => {
+    const insights = await service.getInsights()
+    const [first] = insights.wears
+
+    // Archived pieces are left out, so 20 of the 21.
+    expect(insights.wears).toHaveLength(20)
+    expect(first).toMatchObject({ piece: { id: 'p9' }, times: 4 })
+    expect(insights.pairings).toHaveLength(11)
+    expect(insights.pairings.filter(({ isWorn }) => isWorn)).toHaveLength(5)
+    expect(insights.untouched).toMatchObject({ piece: { id: 'p5' }, days: 41 })
+    expect(insights.addition.lookCount).toBeGreaterThan(0)
+    expect(insights.missing).toEqual([])
+  })
+
+  it('follows what is worn', async () => {
+    const getTimes = async () =>
+      (await service.getInsights()).wears.find(({ piece }) => piece.id === 'p3')
+        .times
+    expect(await getTimes()).toBe(1)
+    await service.logWear(NEW_LOOK, 'weekend')
+    expect(await getTimes()).toBe(2)
+  })
+})
