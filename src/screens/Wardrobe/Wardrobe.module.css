@@ -3,8 +3,8 @@
   display: inline-flex;
   padding: var(--space-4);
   border: var(--border-line);
-  border-radius: var(--radius-toggle);
-  background: var(--color-sidebar);
+  border-radius: var(--radius-control);
+  background: none;
 }
 
 .views a {
@@ -12,7 +12,7 @@
   align-items: center;
   min-height: var(--control-height);
   padding: 0 var(--space-16);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   color: var(--color-text-muted);
   text-decoration: none;
 }
@@ -53,7 +53,10 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  /* When there is room, two rows share the height of the panel */
+  grid-auto-rows: minmax(232px, 1fr);
   gap: var(--space-4);
+  min-height: inherit;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -62,14 +65,14 @@
 .add {
   display: grid;
   place-items: center;
-  height: 232px;
+  height: 100%;
   border: 2px dashed var(--color-field-border);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   color: var(--color-panel-text-muted);
 }
 
 .add:hover {
-  background: #fff;
+  background: var(--color-highlight);
 }
 
 .add svg {
@@ -111,10 +114,7 @@
 
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .add {
-    height: 156px;
+    grid-auto-rows: 156px;
   }
 
   .note {

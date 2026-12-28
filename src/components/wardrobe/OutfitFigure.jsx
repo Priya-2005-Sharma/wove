@@ -8,9 +8,10 @@ import styles from './OutfitFigure.module.css'
 
   extras: the bag and accessory that come beside a recommended look.
 */
-function OutfitFigure({ look, extras, isDecorative = false }) {
+function OutfitFigure({ ref, look, extras, isDecorative = false }) {
   return (
     <div
+      ref={ref}
       className={styles.figure}
       style={{ aspectRatio: `1 / ${FIGURE_RATIO}` }}
     >

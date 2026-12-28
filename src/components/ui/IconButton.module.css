@@ -6,7 +6,7 @@
   height: var(--control-height);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-soft);
   background: none;
   color: var(--color-text-muted);
   cursor: pointer;

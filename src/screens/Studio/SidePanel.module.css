@@ -17,8 +17,8 @@
 }
 
 .heading .pinned {
-  background: #fff;
-  color: var(--color-page);
+  background: var(--color-highlight);
+  color: var(--color-text);
 }
 
 .options {
@@ -44,11 +44,14 @@
 
 .option:hover,
 .option[aria-pressed='true'] {
-  background: #fff;
+  background: var(--color-highlight);
 }
 
-.option[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 3px var(--color-accent-on-panel);
+.option .ring {
+  inset: -3% -5%;
+  width: 110%;
+  height: 106%;
+  stroke-width: 3;
 }
 
 .picture {
@@ -66,7 +69,7 @@
   height: 16px;
   border-radius: var(--radius-round);
   background: var(--color-page);
-  color: #fff;
+  color: var(--color-text);
 }
 
 .good svg {
@@ -123,8 +126,7 @@
 }
 
 .saved svg {
-  fill: var(--color-accent-on-panel);
-  stroke: var(--color-accent-on-panel);
+  fill: currentColor;
 }
 
 /* Tablet: under the dock and canvas */

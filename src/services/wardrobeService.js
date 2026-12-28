@@ -11,11 +11,18 @@ import { mockPieces } from '../data/mock/pieces.js'
 import { mockPreferences } from '../data/mock/preferences.js'
 import {
   AVAILABILITY,
+  COMFORT,
   REJECTION_REASONS,
   STYLES,
   VARIETY,
 } from '../domain/catalog.js'
+import {
+  findForgotten,
+  readPastWeek,
+  suggestTomorrow,
+} from '../domain/calendar/yourWeek.js'
 import { browseLooks as browseLooksIn } from '../domain/outfit/browseLooks.js'
+import { completeLook } from '../domain/outfit/completeLook.js'
 import { findLooksWithPiece } from '../domain/outfit/findLooksWithPiece.js'
 import {
   generateLooks,
@@ -30,6 +37,24 @@ const store = {
   pieces: copy(mockPieces),
   preferences: copy(mockPreferences),
   ...createMockActivity(getToday()),
+}
+
+/*
+  "Your week" is on screen beside every other screen, so it has to hear when
+  one of them changes the clothes, the plans or what was worn.
+*/
+const listeners = new Set()
+
+// Calls the listener after each such change. Gives a function that stops it.
+export function subscribe(listener) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+function announceChange() {
+  for (const listener of listeners) listener()
 }
 
 // Callers get a copy, so a screen cannot change stored data by accident.
@@ -108,6 +133,7 @@ export async function setAvailability(pieceId, availability) {
   }
   const piece = requireById(store.pieces, pieceId, 'piece')
   piece.availability = availability
+  announceChange()
   return copy(piece)
 }
 
@@ -115,6 +141,7 @@ export async function renamePiece(pieceId, name) {
   if (!name.trim()) throw new Error('A piece needs a name')
   const piece = requireById(store.pieces, pieceId, 'piece')
   piece.name = name.trim()
+  announceChange()
   return copy(piece)
 }
 
@@ -132,6 +159,7 @@ export async function deletePiece(pieceId) {
   }
   store.savedLooks = store.savedLooks.filter((saved) => !needsPiece(saved))
   store.pieces = store.pieces.filter((other) => other !== piece)
+  announceChange()
   return copy(deleted)
 }
 
@@ -139,6 +167,7 @@ export async function restorePiece({ piece, position, savedLooks }) {
   if (store.pieces.some(({ id }) => id === piece.id)) return
   store.pieces.splice(position, 0, copy(piece))
   store.savedLooks.push(...copy(savedLooks))
+  announceChange()
 }
 
 /* Occasions and weather to choose from */
@@ -198,6 +227,14 @@ export async function browseLooks(filter) {
   return copy(browseLooksIn(show, store.pieces, context, store.savedLooks))
 }
 
+// One look with its score, reasons and extras. Gives null when one of its
+// pieces was deleted.
+export async function getLook(lookId, { occasion, weather } = {}) {
+  const look = findLook(lookId, store.pieces)
+  const context = createContext({ occasion, weather })
+  return copy(look && completeLook(look, store.pieces, context))
+}
+
 // The same look with the next piece in one slot, scored again. Gives null when
 // the wardrobe has nothing else for that slot.
 export async function swapPiece(lookId, slot, { occasion, weather } = {}) {
@@ -254,7 +291,27 @@ export async function savePlans(plans) {
     if (occasion) requireById(mockOccasions, occasion, 'occasion')
   }
   store.plans = copy(plans)
+  announceChange()
   return copy(store.plans)
+}
+
+/*
+  What "Your week" shows, for the person's usual occasion and weather:
+    today, days   the last seven days, see readPastWeek
+    forgotten     see findForgotten
+    tomorrow      see suggestTomorrow, or null until a look is worn today
+*/
+export async function getYourWeek() {
+  const context = createContext({})
+  const calendar = { ...store, occasions: mockOccasions, context }
+  const days = readPastWeek(calendar)
+  const wornLook = days.at(-1).look
+  return copy({
+    today: context.today,
+    days,
+    forgotten: findForgotten(calendar),
+    tomorrow: wornLook && suggestTomorrow(calendar, wornLook),
+  })
 }
 
 /* Wear history */
@@ -294,6 +351,7 @@ export async function getWornToday() {
 
 export async function removeWear(entryId) {
   store.wearHistory = store.wearHistory.filter((entry) => entry.id !== entryId)
+  announceChange()
 }
 
 // extraIds: the bag and accessory worn with the look, which are not in its id.
@@ -306,8 +364,10 @@ export async function logWear(lookId, occasion, extraIds = []) {
     pieceIds: [...getPieceIds(requireLook(lookId)), ...extraIds],
     occasion,
     wornOn: getToday(),
+    comfort: null,
   }
   store.wearHistory.push(entry)
+  announceChange()
   return copy(entry)
 }
 
@@ -319,6 +379,17 @@ export async function toggleWornToday(lookId, occasion, extraIds) {
     worn?.lookId === lookId ? null : await logWear(lookId, occasion, extraIds)
   if (worn) await removeWear(worn.id)
   return added
+}
+
+// How a worn look felt: a key of COMFORT, or null to take the answer back.
+export async function setComfort(entryId, comfort) {
+  if (comfort !== null && !Object.hasOwn(COMFORT, comfort)) {
+    throw new Error(`Unknown comfort: ${comfort}`)
+  }
+  const entry = requireById(store.wearHistory, entryId, 'wear entry')
+  entry.comfort = comfort
+  announceChange()
+  return copy(entry)
 }
 
 /* Feedback */

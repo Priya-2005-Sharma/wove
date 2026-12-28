@@ -1,7 +1,6 @@
+import { completeLook } from './completeLook.js'
 import { createLook } from './look.js'
 import { matchesPreferences } from './matchPieces.js'
-import { pickExtras } from './pickExtras.js'
-import { scoreLook } from './scoreLook.js'
 
 /*
   Changes one piece of a look and keeps the rest. It takes the next available
@@ -24,9 +23,5 @@ export function swapPiece(look, slot, pieces, context) {
   if (next === undefined || next?.id === current?.id) return null
 
   const swapped = createLook({ ...look.slots, [slot]: next })
-  return {
-    ...swapped,
-    ...scoreLook(swapped, context),
-    extras: pickExtras(swapped, pieces, context),
-  }
+  return completeLook(swapped, pieces, context)
 }

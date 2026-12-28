@@ -1,7 +1,9 @@
+import { useLocation, useOutletContext, useSearchParams } from 'react-router'
 import ScreenHeader from '../../components/layout/ScreenHeader.jsx'
 import ChoiceMenu from '../../components/ui/ChoiceMenu.jsx'
 import Toast from '../../components/ui/Toast.jsx'
 import NoLooks from '../../components/wardrobe/NoLooks.jsx'
+import YourWeek from '../../components/yourWeek/YourWeek.jsx'
 import { STYLES } from '../../domain/catalog.js'
 import { usePageTitle } from '../../hooks/usePageTitle.js'
 import styles from './Home.module.css'
@@ -20,9 +22,21 @@ const styleOptions = Object.entries(STYLES).map(([id, { label }]) => ({
   label,
 }))
 
+/*
+  An address such as /home?look=... opens that look, which "Your week" uses. The
+  key starts Home afresh each time, also when the same day is pressed twice.
+*/
 function Home() {
+  const [searchParams] = useSearchParams()
+  const { key } = useLocation()
+  const lookId = searchParams.get('look')
+  return <HomeScreen key={lookId ? key : 'home'} lookId={lookId} />
+}
+
+function HomeScreen({ lookId }) {
   usePageTitle('Home')
-  const { home, hasFailed, toast, closeToast, actions } = useHome()
+  const { home, hasFailed, toast, closeToast, actions } = useHome(lookId)
+  const { week, planDay } = useOutletContext()
 
   return (
     <div className={styles.home}>
@@ -34,7 +48,7 @@ function Home() {
               value={home.choices.weather}
               options={home.weatherOptions.map((option) => ({
                 id: option.id,
-                label: `${option.temperature}°, ${option.label.toLowerCase()}`,
+                label: `${option.label}, ${option.temperature}°`,
               }))}
               hint="Sample forecast. Change it to see the look react."
               onChange={(weather) => actions.choose({ weather })}
@@ -63,7 +77,17 @@ function Home() {
           Finding looks…
         </p>
       )}
-      {home?.look && <TodaysLook home={home} actions={actions} />}
+      {home?.look && (
+        <TodaysLook
+          home={home}
+          actions={actions}
+          tomorrow={week?.tomorrow}
+          onPlanDay={planDay}
+        />
+      )}
+      {home?.look && week && (
+        <YourWeek week={week} place="home" onPlan={planDay} />
+      )}
       {home && !home.look && <NoLooks missing={home.missing} />}
 
       <Toast toast={toast} onClose={closeToast} />

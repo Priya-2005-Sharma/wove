@@ -5,6 +5,7 @@ import Icon from '../../components/ui/Icon.jsx'
 import IconButton from '../../components/ui/IconButton.jsx'
 import IconLink from '../../components/ui/IconLink.jsx'
 import OutfitFigure from '../../components/wardrobe/OutfitFigure.jsx'
+import PencilRing from '../../components/wardrobe/PencilRing.jsx'
 import {
   formatDate,
   getDayName,
@@ -119,6 +120,7 @@ function DayPanel({
             onDragEnd={onDragEnd}
           >
             <OutfitFigure look={item} extras={item.extras} isDecorative />
+            {item.id === look?.id && <PencilRing className={styles.ring} />}
           </button>
         ))}
       </div>

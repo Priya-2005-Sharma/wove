@@ -17,7 +17,7 @@
 }
 
 .drawer::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(20, 14, 10, 0.6);
   animation: fade var(--duration-short);
 }
 

@@ -45,12 +45,12 @@
 .looks a {
   display: block;
   padding: var(--space-8);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   background: var(--color-panel-cell);
 }
 
 .looks a:hover {
-  background: #fff;
+  background: var(--color-highlight);
 }
 
 .build {
@@ -148,6 +148,6 @@
   .picture {
     height: 236px;
     margin-inline: 0;
-    border-radius: var(--radius-toggle);
+    border-radius: var(--radius-control);
   }
 }

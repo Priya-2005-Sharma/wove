@@ -80,6 +80,7 @@
  * @property {string[]} pieceIds
  * @property {string} occasion
  * @property {string} wornOn
+ * @property {string|null} [comfort]  A key of COMFORT, once the person has said
  */
 
 /**

@@ -1,4 +1,4 @@
-import { COLORS, RAINPROOF, STYLES } from '../catalog.js'
+import { COLORS, COMFORT, RAINPROOF, STYLES } from '../catalog.js'
 import { daysBetween } from '../dates.js'
 import { getLookPieces } from './look.js'
 import {
@@ -69,12 +69,25 @@ function scoreOccasion(pieces, { occasion, preferences }) {
   }
 }
 
-// How close the total warmth is to what the temperature asks for.
-function scoreWarmth(pieces, { weather }) {
+// "Too cold" asks for warmer looks from then on, and "too warm" for lighter ones.
+// Without learning, every answer is ignored.
+export function getWarmthShift({ wearHistory, preferences }) {
+  if (!preferences.learnFromFeedback) return 0
+  return wearHistory.reduce((shift, { comfort }) => {
+    const next = shift + (COMFORT[comfort]?.warmthShift ?? 0)
+    return Math.max(-LIMITS.warmthShift, Math.min(LIMITS.warmthShift, next))
+  }, 0)
+}
+
+// How close the total warmth is to what the temperature asks for, and to what
+// this person finds comfortable.
+function scoreWarmth(pieces, context) {
+  const { weather } = context
+  const ideal = weather.warmth + getWarmthShift(context)
   const total = pieces
     .filter((piece) => piece.category !== 'shoes')
     .reduce((sum, piece) => sum + piece.warmth, 0)
-  const gap = Math.abs(total - weather.warmth)
+  const gap = Math.abs(total - ideal)
 
   const rightWarmth = gap <= LIMITS.warmthGap
   const getsWet =
@@ -84,7 +97,7 @@ function scoreWarmth(pieces, { weather }) {
 
   let text = `Enough for ${weather.temperature}°`
   if (!rightWarmth) {
-    const problem = total < weather.warmth ? 'Not warm enough' : 'Too warm'
+    const problem = total < ideal ? 'Not warm enough' : 'Too warm'
     text = `${problem} for ${weather.temperature}°`
   } else if (getsWet) {
     text = 'Nothing here for rain'
@@ -207,9 +220,13 @@ function scoreRested(pieces, context) {
   }
 }
 
-function scoreLikes(pieces, { feedback, preferences }) {
+// A look that felt "just right" counts as a liked one.
+function scoreLikes(pieces, { feedback, preferences, wearHistory }) {
   if (!preferences.learnFromFeedback) return null
-  const liked = feedback.filter((entry) => entry.reaction === 'liked')
+  const liked = [
+    ...feedback.filter((entry) => entry.reaction === 'liked'),
+    ...wearHistory.filter((entry) => entry.comfort === 'right'),
+  ]
 
   let count = 0
   for (const piece of pieces) {

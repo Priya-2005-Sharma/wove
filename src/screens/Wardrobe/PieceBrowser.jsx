@@ -107,7 +107,6 @@ function PieceBrowser({ pieces, wear }) {
             <li key={piece.id}>
               <GarmentTile
                 piece={piece}
-                number={pieces.indexOf(piece) + 1}
                 daysSinceWorn={wear.daysSinceWorn[piece.id]}
               />
             </li>

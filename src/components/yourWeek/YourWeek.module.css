@@ -1,0 +1,200 @@
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  outline: none;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+.count b {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.days {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  position: relative;
+  display: block;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.frame {
+  display: block;
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-panel);
+}
+
+.today .frame:not(.filled) {
+  border: 2px dashed #9c8874;
+  background: none;
+}
+
+a.day:hover .frame {
+  filter: brightness(1.06);
+}
+
+/* While the look is still flying here, see flyToWeek.js */
+.frame[data-waiting] > *,
+.frame[data-waiting] + .ring {
+  visibility: hidden;
+}
+
+.day .ring {
+  inset: -6% -8% auto;
+  width: 116%;
+  stroke-width: 4;
+}
+
+.letter {
+  display: block;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.today .letter {
+  color: var(--color-text);
+}
+
+.forgotten {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+  font-size: var(--text-sm);
+  line-height: var(--leading-heading);
+}
+
+.piece {
+  height: 60px;
+  padding: 5px;
+  border-radius: var(--radius-control);
+  background: var(--color-panel);
+}
+
+.quiet {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.wear {
+  cursor: pointer;
+}
+
+/* In the sidebar: two short rows */
+.sidebar {
+  margin-top: var(--space-32);
+  padding: 0 var(--space-4);
+}
+
+.sidebar .heading {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.sidebar .days {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sidebar .frame {
+  height: 52px;
+}
+
+.sidebar .frame:not(.filled) {
+  background: var(--color-sidebar-raised);
+}
+
+.sidebar .today .frame:not(.filled) {
+  background: none;
+}
+
+.sidebar .ring {
+  height: 64px;
+}
+
+.sidebar .wear {
+  grid-column: 1 / -1;
+  min-height: 40px;
+  font-size: var(--text-sm);
+}
+
+.sidebar .wear:hover {
+  background: var(--color-text);
+  color: var(--color-sidebar);
+}
+
+/* On a low screen, "Add clothes" needs the room */
+@media (max-height: 760px) {
+  .sidebar .forgotten {
+    display: none;
+  }
+}
+
+/* On Home: one row */
+.home {
+  display: none;
+}
+
+.home .days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.home .frame {
+  display: flex;
+  justify-content: center;
+  height: 64px;
+}
+
+/* The height is fixed here, so the figure's width follows from it */
+.home .frame > div {
+  width: auto;
+  height: 100%;
+}
+
+.home .ring {
+  height: 76px;
+}
+
+.home .forgotten {
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+}
+
+@media (max-width: 1100px) {
+  .sidebar {
+    display: none;
+  }
+
+  .home {
+    display: block;
+    margin: var(--space-24) var(--space-8) 0;
+  }
+}
+
+@media (max-width: 699px) {
+  .home {
+    order: 4;
+    margin-inline: 0;
+  }
+
+  .home .wear {
+    padding: 0 var(--space-12);
+    font-size: var(--text-sm);
+  }
+}

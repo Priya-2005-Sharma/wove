@@ -12,11 +12,11 @@
 .arrow {
   position: absolute;
   top: calc(50% - var(--control-height) / 2);
-  color: var(--color-panel-text);
+  color: var(--color-text);
 }
 
 .arrow:hover {
-  background: #fff;
+  background: var(--color-highlight);
 }
 
 .previous {
@@ -54,8 +54,11 @@
   flex: 1;
 }
 
-.worn {
+.worn,
+.worn:hover {
   border-color: var(--color-accent);
+  background: var(--color-highlight);
+  color: var(--color-accent);
 }
 
 .saved svg {
@@ -87,20 +90,16 @@
 }
 
 .strip {
-  /* The usual red is too pale on a light background */
-  --focus-ring: 2px solid var(--color-accent-on-panel);
-
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-4);
   margin: var(--space-24) var(--space-8) var(--space-8);
   padding: var(--space-8);
-  border-radius: var(--radius-toggle);
   background: var(--color-panel-strip);
 }
 
 .strip button {
-  padding: var(--space-8) var(--space-8) var(--space-24);
+  padding: var(--space-8);
 }
 
 /* The outfit inside each thumbnail */
@@ -118,8 +117,8 @@
   min-height: var(--control-height);
   padding: var(--space-12);
   border: 2px dashed var(--color-field-border);
-  border-radius: var(--radius-frame);
-  color: var(--color-panel-text);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -164,7 +163,6 @@
     grid-template-columns: repeat(6, 88px);
     margin: 0 calc(-1 * var(--page-padding)) var(--space-20);
     padding: var(--space-8) var(--page-padding);
-    border-radius: 0;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -178,12 +176,16 @@
     margin: var(--space-16) 0 0;
   }
 
+  .after {
+    order: -1;
+  }
+
   /* Stays in reach above the bottom navigation while the details scroll */
   .actions {
     position: sticky;
     z-index: 20;
     bottom: 78px;
-    order: -1;
+    order: -2;
     padding: var(--space-12) 0;
     background: var(--color-page);
   }

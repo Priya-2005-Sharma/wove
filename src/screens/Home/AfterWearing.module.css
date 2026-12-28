@@ -1,0 +1,42 @@
+.after h2 {
+  margin-bottom: var(--space-12);
+  outline: none;
+}
+
+.after button {
+  cursor: pointer;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.answers button {
+  flex-direction: column;
+  min-height: 72px;
+  padding: var(--space-8) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.tomorrow {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.look {
+  padding: var(--space-8);
+  background: var(--color-panel);
+}
+
+.look:hover {
+  background: var(--color-highlight);
+}
+
+.buttons {
+  display: grid;
+  gap: var(--space-8);
+}

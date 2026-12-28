@@ -59,6 +59,9 @@ export const LIMITS = {
   casualOccasion: 1,
   casualPieceMax: 2.5,
 
+  // However often someone was cold or warm, looks shift by at most this much.
+  warmthShift: 2,
+
   // Worn fewer than 2 days ago means today or yesterday.
   wornLatelyDays: 2,
   // The bonus for rest starts after two weeks and stops growing at 40 days.

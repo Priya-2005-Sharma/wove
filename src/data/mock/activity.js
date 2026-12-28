@@ -14,14 +14,14 @@ export function createMockActivity(today) {
     ],
     plans: [
       {
-        date: addDays(today, 1),
-        lookId: 'top:p1|bottom:p5|layer:-|shoes:p9',
+        date: addDays(today, 3),
+        lookId: 'top:p2|bottom:p4|layer:p8|shoes:p9',
         occasion: null,
       },
       {
-        date: addDays(today, 3),
-        lookId: 'top:p2|bottom:p4|layer:p7|shoes:p9',
-        occasion: 'date',
+        date: addDays(today, 5),
+        lookId: 'top:p3|bottom:p6|layer:-|shoes:p10',
+        occasion: null,
       },
     ],
     wearHistory: [

@@ -31,7 +31,8 @@ function getOccasionId(date, { plans, context }) {
   return planned ?? (isWeekend(date) ? WEEKEND_OCCASION : context.occasion.id)
 }
 
-function createDayContext(date, calendar) {
+// The outfit rules for one day: the usual ones, with that day's occasion.
+export function createDayContext(date, calendar) {
   const id = getOccasionId(date, calendar)
   const occasion = calendar.occasions.find((item) => item.id === id)
   return { ...calendar.context, occasion }

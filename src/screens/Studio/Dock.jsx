@@ -1,11 +1,11 @@
 import Icon from '../../components/ui/Icon.jsx'
 import GarmentImage from '../../components/wardrobe/GarmentImage.jsx'
+import PencilRing from '../../components/wardrobe/PencilRing.jsx'
+import { LONG_UNWORN } from '../../domain/catalog.js'
 import { PLACES } from '../../domain/outfit/buildLook.js'
 import { getDaysSinceWorn } from '../../domain/outfit/scoreLook.js'
 import styles from './Dock.module.css'
 import { getOutfitPiece, getPlaceLabel } from './places.js'
-
-const LONG_UNWORN = 14 // days
 
 // The places in the look. Choosing one shows the pieces that can go there.
 function Dock({ outfit, place, pins, context, onChoose }) {
@@ -38,6 +38,7 @@ function Dock({ outfit, place, pins, context, onChoose }) {
             ) : (
               <Icon name={item} />
             )}
+            {item === place && <PencilRing className={styles.ring} />}
             {isLongUnworn && <span className={styles.unworn}>{days}d</span>}
             {isPinned && (
               <span className={styles.pin}>

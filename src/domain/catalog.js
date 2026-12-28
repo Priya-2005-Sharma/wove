@@ -92,3 +92,13 @@ export const REJECTION_REASONS = {
   woreLately: 'Wore it lately',
   notToday: 'Just not today',
 }
+
+// From this many days on, a piece counts as unworn for long.
+export const LONG_UNWORN = 14
+
+// How a worn look felt. warmthShift: how much warmer the next looks should be.
+export const COMFORT = {
+  cold: { label: 'Too cold', warmthShift: 1 },
+  right: { label: 'Just right', warmthShift: 0 },
+  warm: { label: 'Too warm', warmthShift: -1 },
+}

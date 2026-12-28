@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import Icon from '../../components/ui/Icon.jsx'
 import Lightbox from '../../components/wardrobe/Lightbox.jsx'
 import OutfitFigure from '../../components/wardrobe/OutfitFigure.jsx'
+import PencilRing from '../../components/wardrobe/PencilRing.jsx'
 import PlaceholderNote from '../../components/wardrobe/PlaceholderNote.jsx'
 import {
   formatDate,
@@ -183,6 +184,7 @@ function Day({ day, today, isChosen, isOver, onChoose, dragEvents }) {
         </span>
         {name}
         <span className={styles.number}>{number}</span>
+        {isChosen && <PencilRing className={styles.ring} />}
       </button>
     </li>
   )

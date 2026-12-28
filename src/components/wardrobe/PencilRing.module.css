@@ -1,0 +1,26 @@
+/* The box around it needs "position: relative". Move or resize the ring with a
+   className of your own. */
+.ring {
+  position: absolute;
+  z-index: 6;
+  inset: -1%;
+  width: 102%;
+  height: 102%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ring path {
+  stroke-dasharray: 1;
+  animation: draw var(--duration-pencil) var(--ease-in-out);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

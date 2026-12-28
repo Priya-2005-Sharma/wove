@@ -3,6 +3,10 @@ import styles from './Toast.module.css'
 
 const SECONDS = 7
 
+// "Your week" has messages of its own, beside those of the screen. They share
+// one place, so a new message closes the one before it.
+let closeShown = null
+
 /*
   A short message at the bottom of the screen that leaves by itself, but waits
   while the mouse or keyboard is on it. The outer box is always on the page,
@@ -11,6 +15,12 @@ const SECONDS = 7
 */
 function Toast({ toast, onClose }) {
   const [isHeld, setIsHeld] = useState(false)
+
+  useEffect(() => {
+    if (!toast) return
+    if (closeShown !== onClose) closeShown?.()
+    closeShown = onClose
+  }, [toast, onClose])
 
   useEffect(() => {
     if (!toast || isHeld) return

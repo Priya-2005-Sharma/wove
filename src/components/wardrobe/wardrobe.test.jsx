@@ -134,7 +134,6 @@ describe('LookThumb', () => {
     expect(html).toContain(
       'aria-label="Look 3: Red knit, Blue jeans, White trainers"',
     )
-    expect(html).toContain('>03<')
     expect(count(html, 'aria-label')).toBe(1)
   })
 

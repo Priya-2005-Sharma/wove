@@ -28,7 +28,7 @@
   z-index: var(--order);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   background: none;
   cursor: grab;
   /* A finger on a piece moves the piece and not the page */
@@ -46,11 +46,11 @@
 }
 
 .piece:hover::after {
-  border-color: rgba(20, 20, 21, 0.35);
+  border-color: rgba(42, 30, 23, 0.35);
 }
 
 .piece[aria-pressed='true']::after {
-  border-color: var(--color-accent-on-panel);
+  border-color: var(--color-accent);
 }
 
 .piece:focus-visible {
@@ -116,25 +116,25 @@
 
 .lenses .tool,
 .tools .tool {
-  color: var(--color-panel-text);
+  color: var(--color-text);
 }
 
 .lenses .tool:hover,
 .tools .tool:hover,
 .lenses .tool[aria-pressed='true'] {
-  background: #fff;
+  background: var(--color-highlight);
 }
 
 .tools .tool[aria-disabled='true'] {
   background: none;
-  color: #8a8c92;
+  color: #8d7966;
   cursor: default;
 }
 
 .divider {
   width: 1px;
   margin: var(--space-12) var(--space-8);
-  background: #b9bcc2;
+  background: #c1b39f;
 }
 
 .lensText {
@@ -150,9 +150,9 @@
 .lensText span {
   display: inline-block;
   padding: var(--space-4) var(--space-12);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   background: var(--color-page);
-  color: #fff;
+  color: var(--color-text);
 }
 
 @media (max-width: 1000px) {

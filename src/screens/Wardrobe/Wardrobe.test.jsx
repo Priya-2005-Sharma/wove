@@ -66,10 +66,9 @@ describe('PieceBrowser', () => {
     expect(html).toContain('aria-label="Boots"')
   })
 
-  it('keeps a piece’s number when the order changes', () => {
+  it('puts the most worn piece first when asked', () => {
     const [first] = render('/wardrobe?order=worn').split('</li>')
     expect(first).toContain('aria-label="Boots"')
-    expect(first).toContain('>03<')
   })
 
   it('says so when a filter or the wardrobe is empty', () => {

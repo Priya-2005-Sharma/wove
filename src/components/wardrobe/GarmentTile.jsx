@@ -1,14 +1,12 @@
 import { Link, useLocation } from 'react-router'
+import { LONG_UNWORN } from '../../domain/catalog.js'
 import Icon from '../ui/Icon.jsx'
 import GarmentImage from './GarmentImage.jsx'
 import styles from './GarmentTile.module.css'
 
-const LONG_UNWORN = 14 // days
-
 // One piece in the wardrobe grid. Opens its details over the grid, so it keeps
 // the grid's filters and scroll position.
-// number: its place in the wardrobe, which stays the same however it is sorted.
-function GarmentTile({ piece, number, daysSinceWorn }) {
+function GarmentTile({ piece, daysSinceWorn }) {
   const { search } = useLocation()
   const isInLaundry = piece.availability === 'laundry'
   const isLongUnworn = !isInLaundry && daysSinceWorn >= LONG_UNWORN
@@ -28,7 +26,6 @@ function GarmentTile({ piece, number, daysSinceWorn }) {
       <span className={styles.picture}>
         <GarmentImage piece={piece} isDecorative />
       </span>
-      <span className={styles.number}>{String(number).padStart(2, '0')}</span>
       <span className={styles.name}>{piece.name}</span>
       {isLongUnworn && <span className={styles.unworn}>{daysSinceWorn}d</span>}
       {isInLaundry && (

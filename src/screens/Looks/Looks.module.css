@@ -34,12 +34,12 @@
 .look {
   display: block;
   padding: var(--space-20) var(--space-20) var(--space-28);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   transition: background-color var(--duration-short) var(--ease-out);
 }
 
 .look:hover {
-  background: #fff;
+  background: var(--color-highlight);
 }
 
 .card .heart {
@@ -54,8 +54,8 @@
 }
 
 .card .heart[aria-pressed='true'] svg {
-  fill: var(--color-accent-on-panel);
-  stroke: var(--color-accent-on-panel);
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
 }
 
 .empty {

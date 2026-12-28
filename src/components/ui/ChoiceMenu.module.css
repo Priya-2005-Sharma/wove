@@ -45,7 +45,7 @@
   min-width: 200px;
   padding: var(--space-8);
   border: var(--border-line);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   background: var(--color-raised-2);
   box-shadow: var(--shadow-menu);
 }
@@ -109,7 +109,7 @@
 
   .veil {
     z-index: 70;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(42, 30, 23, 0.5);
   }
 
   .sheet {

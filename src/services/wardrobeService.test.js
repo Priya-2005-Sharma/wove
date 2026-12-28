@@ -230,6 +230,7 @@ describe('wear history and feedback', () => {
       pieceIds: ['p3', 'p6', 'p10'],
       occasion: 'weekend',
       wornOn: '2026-12-27',
+      comfort: null,
     })
     expect(await service.getWearHistory()).toHaveLength(7)
   })
@@ -373,7 +374,7 @@ describe('browseLooks', () => {
 describe('plans', () => {
   it('starts with sample plans for the coming days', async () => {
     const plans = await service.getPlans()
-    expect(plans.map((plan) => plan.date)).toEqual(['2026-12-28', '2026-12-30'])
+    expect(plans.map((plan) => plan.date)).toEqual(['2026-12-30', '2027-01-01'])
   })
 
   it('replaces all plans, and hands out copies', async () => {
@@ -392,6 +393,54 @@ describe('plans', () => {
       service.savePlans([{ ...plan, occasion: 'nope' }]),
     ).rejects.toThrow('Unknown occasion')
     expect(await service.getPlans()).toHaveLength(2)
+  })
+})
+
+describe('your week', () => {
+  it('shows what was worn, and suggests tomorrow once a look is worn', async () => {
+    const before = await service.getYourWeek()
+    expect(before.days.map(({ look }) => Boolean(look))).toEqual([
+      true, false, true, true, false, true, false,
+    ])
+    expect(before.forgotten).toMatchObject({
+      piece: { name: 'Burgundy pleated skirt' },
+      days: 41,
+      date: '2026-12-28',
+    })
+    expect(before.tomorrow).toBeNull()
+
+    await service.toggleWornToday(NEW_LOOK, 'weekend', [])
+    const after = await service.getYourWeek()
+    expect(after.days.at(-1).look.id).toBe(NEW_LOOK)
+    expect(after.tomorrow.date).toBe('2026-12-28')
+  })
+
+  it('remembers how a look felt, and can take it back', async () => {
+    const { id } = await service.logWear(NEW_LOOK, 'weekend')
+    expect((await service.setComfort(id, 'cold')).comfort).toBe('cold')
+    expect((await service.getWornToday()).comfort).toBe('cold')
+    expect((await service.setComfort(id, null)).comfort).toBeNull()
+    await expect(service.setComfort(id, 'meh')).rejects.toThrow(
+      'Unknown comfort',
+    )
+  })
+
+  it('gives one look with its reasons, or null when a piece is gone', async () => {
+    const look = await service.getLook(SAVED)
+    expect(look.reasons.length).toBeGreaterThan(0)
+    expect(look.extras).toBeDefined()
+    await service.deletePiece('p2')
+    expect(await service.getLook(SAVED)).toBeNull()
+  })
+
+  it('tells listeners about changes until they stop listening', async () => {
+    const listener = vi.fn()
+    const unsubscribe = service.subscribe(listener)
+    await service.savePlans([])
+    expect(listener).toHaveBeenCalledTimes(1)
+    unsubscribe()
+    await service.renamePiece('p1', 'Red jumper')
+    expect(listener).toHaveBeenCalledTimes(1)
   })
 })
 

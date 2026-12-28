@@ -1,19 +1,24 @@
 .panel {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  gap: var(--space-28);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
   margin: 0 var(--space-8);
-  padding: var(--space-20) var(--space-24);
+  padding: var(--space-20);
   border: var(--border-line);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-control);
   background: var(--color-drawer);
 }
 
+/* The day's name on the left, everything to do with it on the right */
 .details {
-  display: grid;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-12);
+}
+
+.details h2 {
+  margin-right: auto;
 }
 
 .details button {
@@ -23,17 +28,18 @@
 .tools {
   display: flex;
   gap: var(--space-4);
-  /* Lines the first icon up with the title */
-  margin-left: -12px;
 }
 
 .tools button[aria-disabled='true'] {
   background: none;
-  color: #6f7076;
+  color: var(--color-field-border);
   cursor: default;
 }
 
+/* On a line of its own */
 .blocked {
+  flex: 0 0 100%;
+  order: 1;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
@@ -49,34 +55,30 @@
 }
 
 .look {
+  position: relative;
   flex: 1 0 104px;
-  max-width: 160px;
-  padding: var(--space-8);
+  max-width: 176px;
+  padding: var(--space-12);
   border: 0;
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   background: var(--color-panel-cell);
   cursor: pointer;
 }
 
 .look:hover,
 .look[aria-pressed='true'] {
-  background: #fff;
+  background: var(--color-highlight);
 }
 
-.look[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 3px var(--color-accent-on-panel);
-}
-
-@media (max-width: 1000px) {
-  .panel {
-    grid-template-columns: 200px minmax(0, 1fr);
-  }
+/* Inside the look, because the scrolling row would cut it off */
+.look .ring {
+  inset: 2%;
+  width: 96%;
+  height: 96%;
 }
 
 @media (max-width: 699px) {
   .panel {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-16);
     margin: 0;
     padding: var(--space-16);
   }

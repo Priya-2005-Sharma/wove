@@ -29,7 +29,7 @@
   place-items: center;
   overflow: hidden;
   border: 2px dashed var(--color-field-border);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   color: var(--color-panel-text-muted);
   font-size: var(--text-xs);
   text-align: center;

@@ -6,21 +6,37 @@
   min-height: 100vh;
 }
 
+/*
+  The sidebar is dark, so inside it the text, lines and accent are light. The
+  border and focus ring are repeated because they were built from the colours of
+  the page.
+*/
 .sidebar {
+  --color-text: #f4eee3;
+  --color-text-muted: #c4b5a1;
+  --color-line: rgba(244, 238, 227, 0.16);
+  --color-button-border: rgba(244, 238, 227, 0.4);
+  --color-accent: #d98b7f;
+  --focus-ring: 2px solid var(--color-accent);
+
   position: sticky;
   top: 0;
   display: flex;
   flex-direction: column;
   height: 100vh;
-  max-height: 960px;
   padding: var(--space-20) var(--space-12);
   background: var(--color-sidebar);
-  border-right: var(--border-line);
+  color: var(--color-text);
 }
 
 /* Pushes the button to the bottom of the sidebar */
 .add {
   margin-top: auto;
+}
+
+.sidebar .add:hover {
+  background: var(--color-text);
+  color: var(--color-sidebar);
 }
 
 .main {
@@ -81,16 +97,20 @@
     display: none;
   }
 
-  .add {
+  .sidebar .add,
+  .sidebar .add:hover {
     position: fixed;
     z-index: 41;
     top: 14px;
     right: var(--space-16);
     width: var(--control-height);
     padding: 0;
+    border-color: rgba(42, 30, 23, 0.34);
+    background: var(--color-page);
+    color: var(--color-sidebar);
   }
 
-  .addInStudio {
+  .sidebar .addInStudio {
     display: none;
   }
 

@@ -15,7 +15,7 @@ const lenses = [
   { id: 'silhouette', label: 'Silhouette', icon: 'silhouette' },
   { id: 'layers', label: 'Layers', icon: 'layers' },
 ]
-const INK = '#141415'
+const INK = '#2a1e17'
 
 // The look, laid out in large. Each piece can be moved with the mouse, a finger
 // or the arrow keys.

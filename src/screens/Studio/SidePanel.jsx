@@ -6,6 +6,7 @@ import Icon from '../../components/ui/Icon.jsx'
 import IconButton from '../../components/ui/IconButton.jsx'
 import IconLink from '../../components/ui/IconLink.jsx'
 import GarmentImage from '../../components/wardrobe/GarmentImage.jsx'
+import PencilRing from '../../components/wardrobe/PencilRing.jsx'
 import PlanForDay from '../../components/wardrobe/PlanForDay.jsx'
 import ReasonChips from '../../components/wardrobe/ReasonChips.jsx'
 import {
@@ -158,6 +159,7 @@ function Option({ piece, isGood, isChosen, choose }) {
       ) : (
         'None'
       )}
+      {isChosen && <PencilRing className={styles.ring} />}
       {isGood && (
         <span className={styles.good}>
           <Icon name="check" />

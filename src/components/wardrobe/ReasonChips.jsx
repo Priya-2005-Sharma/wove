@@ -25,7 +25,9 @@ function ReasonChips({ reasons, occasion, weather }) {
     if (rule === 'occasion') {
       return { icon: 'occasion', label: occasion.label.replace('The o', 'O') }
     }
-    if (rule === 'warmth') return { icon: weather.id, label: weather.label }
+    if (rule === 'warmth') {
+      return { icon: weather.id, label: `${weather.temperature}°` }
+    }
     return chips[rule]
   }
 

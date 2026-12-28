@@ -30,7 +30,7 @@
   width: 52px;
   height: 60px;
   padding: 5px;
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-control);
   background: var(--color-panel-cell);
 }
 

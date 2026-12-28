@@ -12,14 +12,18 @@ import PlaceholderNote from '../../components/wardrobe/PlaceholderNote.jsx'
 import ReasonChips from '../../components/wardrobe/ReasonChips.jsx'
 import { REJECTION_REASONS } from '../../domain/catalog.js'
 import { getLookPieces } from '../../domain/outfit/look.js'
+import AfterWearing from './AfterWearing.jsx'
+import { flyToWeek } from './flyToWeek.js'
 import styles from './TodaysLook.module.css'
 
 const FULL_LIST = 6
 
 // The chosen look in large, what it is made of, and the others to pick from.
-function TodaysLook({ home, actions }) {
+// tomorrow, onPlanDay: for the idea that follows once the look is worn
+function TodaysLook({ home, actions, tomorrow, onPlanDay }) {
   const [isRejecting, setIsRejecting] = useState(false)
   const rejectButton = useRef(null)
+  const figureRef = useRef(null)
   const { look, looks, choices, savedLooks, wornToday, daysSinceWorn } = home
 
   const isSaved = savedLooks.some((saved) => saved.lookId === look.id)
@@ -39,11 +43,16 @@ function TodaysLook({ home, actions }) {
     actions.reject(reason)
   }
 
+  function toggleWorn() {
+    if (!isWorn) flyToWeek(figureRef.current)
+    actions.toggleWorn()
+  }
+
   return (
     <>
       <div className={styles.main}>
         <Lightbox variant="stage" className={styles.stage}>
-          <OutfitFigure look={look} extras={look.extras} />
+          <OutfitFigure ref={figureRef} look={look} extras={look.extras} />
           <IconButton
             icon="previous"
             label="Previous look"
@@ -78,15 +87,28 @@ function TodaysLook({ home, actions }) {
             ))}
           </ul>
 
-          {/* The key starts it afresh for each look, with every reason closed */}
-          <ReasonChips
-            key={look.id}
-            reasons={look.reasons}
-            occasion={home.occasions.find(({ id }) => id === choices.occasion)}
-            weather={home.weatherOptions.find(
-              ({ id }) => id === choices.weather,
-            )}
-          />
+          {isWorn ? (
+            <div className={styles.after}>
+              <AfterWearing
+                comfort={wornToday.comfort}
+                tomorrow={tomorrow}
+                onRate={actions.rate}
+                onPlan={onPlanDay}
+              />
+            </div>
+          ) : (
+            /* The key starts it afresh for each look, with every reason closed */
+            <ReasonChips
+              key={look.id}
+              reasons={look.reasons}
+              occasion={home.occasions.find(
+                ({ id }) => id === choices.occasion,
+              )}
+              weather={home.weatherOptions.find(
+                ({ id }) => id === choices.weather,
+              )}
+            />
+          )}
 
           <div className={styles.actions}>
             <div className={styles.buttons}>
@@ -94,7 +116,7 @@ function TodaysLook({ home, actions }) {
                 variant={isWorn ? 'secondary' : 'primary'}
                 className={`${styles.wear} ${isWorn ? styles.worn : ''}`}
                 aria-pressed={isWorn}
-                onClick={actions.toggleWorn}
+                onClick={toggleWorn}
               >
                 {isWorn && <Icon name="check" />}
                 {isWorn ? 'Worn today' : 'Wear this'}
@@ -134,10 +156,12 @@ function TodaysLook({ home, actions }) {
             )}
           </div>
 
-          <Link to={`/studio?${studioSearch}`} className={styles.studio}>
-            <Icon name="studio" />
-            Open Look Studio
-          </Link>
+          {!isWorn && (
+            <Link to={`/studio?${studioSearch}`} className={styles.studio}>
+              <Icon name="studio" />
+              Open in Look Studio
+            </Link>
+          )}
         </section>
       </div>
 

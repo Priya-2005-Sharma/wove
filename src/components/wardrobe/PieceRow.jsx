@@ -14,7 +14,13 @@ function PieceRow({ piece, daysSinceWorn, onSwap }) {
         </span>
         <span>
           {piece.name}
-          <span className={styles.worn}>{describeLastWorn(daysSinceWorn)}</span>
+          <span className={styles.worn}>
+            {/* The design only says "4 days ago", which is unclear when heard */}
+            {daysSinceWorn !== undefined && (
+              <span className="visually-hidden">Worn </span>
+            )}
+            {describeLastWorn(daysSinceWorn)}
+          </span>
         </span>
       </Link>
       {onSwap && (

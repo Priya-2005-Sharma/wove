@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { COMFORT } from '../../domain/catalog.js'
 import { getExtraIds } from '../../domain/outfit/look.js'
 import * as wardrobe from '../../services/wardrobeService.js'
 
@@ -15,7 +16,8 @@ async function fetchDay(choices) {
   return { looks, missing, savedLooks, wornToday, daysSinceWorn }
 }
 
-async function fetchHome() {
+// askedLookId: a look to show first, or null
+async function fetchHome(askedLookId) {
   const [occasions, weatherOptions, preferences] = await Promise.all([
     wardrobe.getOccasions(),
     wardrobe.getWeatherOptions(),
@@ -26,9 +28,12 @@ async function fetchHome() {
     weather: preferences.usualWeather,
     style: preferences.style,
   }
-  const day = await fetchDay(choices)
+  const [day, asked] = await Promise.all([
+    fetchDay(choices),
+    askedLookId && wardrobe.getLook(askedLookId, choices),
+  ])
 
-  // Start with the look worn today, if it is still in the list.
+  // Otherwise start with the look worn today, if it is still in the list.
   const worn = day.looks.find((look) => look.id === day.wornToday?.lookId)
   return {
     occasions,
@@ -36,7 +41,7 @@ async function fetchHome() {
     learnsFromFeedback: preferences.learnFromFeedback,
     choices,
     ...day,
-    look: worn ?? day.looks[0] ?? null,
+    look: asked || (worn ?? day.looks[0] ?? null),
   }
 }
 
@@ -51,7 +56,7 @@ function describeRejection(hasAnother, learnsFromFeedback) {
   Home's memory and actions, kept apart from how Home looks.
   home: null while loading, then everything the screen shows.
 */
-export function useHome() {
+export function useHome(askedLookId) {
   const [home, setHome] = useState(null)
   const [hasFailed, setHasFailed] = useState(false)
   const [toast, setToast] = useState(null)
@@ -61,14 +66,14 @@ export function useHome() {
   useEffect(() => {
     // Set when the person leaves before the answer arrives.
     let isIgnored = false
-    fetchHome().then(
+    fetchHome(askedLookId).then(
       (loaded) => !isIgnored && setHome(loaded),
       () => !isIgnored && setHasFailed(true),
     )
     return () => {
       isIgnored = true
     }
-  }, [])
+  }, [askedLookId])
 
   // Runs an action, then adds what it returns to what is on screen.
   async function update(action) {
@@ -153,6 +158,23 @@ export function useHome() {
     }))
   }
 
+  // How today's look felt: a key of COMFORT, or null to take it back. It changes
+  // what is suggested, but the look on screen stays.
+  function rate(comfort) {
+    const { choices, wornToday, learnsFromFeedback } = home
+    const shift = comfort ? COMFORT[comfort].warmthShift : 0
+    return updateLook(async () => {
+      await wardrobe.setComfort(wornToday.id, comfort)
+      if (shift !== 0 && learnsFromFeedback) {
+        setToast({
+          text: `${shift > 0 ? 'Warmer' : 'Lighter'} picks from now on`,
+          onUndo: () => rate(null),
+        })
+      }
+      return fetchDay(choices)
+    })
+  }
+
   // Says why a look is wrong and shows another. Undo brings it back.
   function reject(reason) {
     const { look, choices, learnsFromFeedback } = home
@@ -191,6 +213,7 @@ export function useHome() {
       swap,
       toggleSaved,
       toggleWorn,
+      rate,
       reject,
     },
   }

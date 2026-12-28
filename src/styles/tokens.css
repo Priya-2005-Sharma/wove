@@ -5,51 +5,57 @@
 */
 
 :root {
-  /* Colours: dark surfaces, from lowest to highest */
-  --color-page: #141415;
-  --color-sidebar: #0f0f10;
-  --color-drawer: #19191b;
-  --color-raised-1: #1e1e20;
-  --color-raised-2: #232325;
-  --color-raised-3: #2b2b2e;
-  --color-hover: #2f2f33;
-  --color-selected: #34343a;
+  /* Colours: warm paper, from the page to a chosen option */
+  --color-page: #f4eee3;
+  --color-drawer: #f1eade;
+  --color-raised-1: #eee7da;
+  --color-raised-2: #ece3d5;
+  --color-raised-3: #e8decf;
+  --color-hover: #e4daca;
+  --color-selected: #e2d8c6;
+  /* Almost white: what the mouse is on, and what is chosen */
+  --color-highlight: #fbf8f1;
 
-  /* Colours: text on dark */
-  --color-text: #ededed;
-  --color-text-muted: #a6a6ac;
+  /* Colours: text */
+  --color-text: #2a1e17;
+  --color-text-muted: #69584a;
 
-  /* Colours: the light panel ("lightbox") and what sits on it */
-  --color-panel: #eceef0;
-  --color-panel-cell: #dadde0;
-  --color-panel-option: #d3d6da;
-  --color-panel-strip: #cdd0d4;
-  --color-panel-text: #141415;
-  --color-panel-text-muted: #55565b;
+  /* Colours: the beige panels that clothes are shown on */
+  --color-panel: #e4daca;
+  --color-panel-cell: #e1d7c5;
+  --color-panel-option: #daceba;
+  --color-panel-strip: #d4c8b4;
+  --color-panel-text-muted: #635244;
 
-  /* Colours: the red accent has one shade per background */
-  --color-accent: #ff5a3c;
-  --color-accent-on-panel: #d6321a;
+  /* Colours: the sidebar and phone navigation. AppShell.module.css also gives
+     them light text, because they are the only dark part of the app. */
+  --color-sidebar: #2a1e17;
+  --color-sidebar-raised: #46362b;
+
+  /* Colours: burgundy is the only accent */
+  --color-accent: #7a2030;
+  --color-on-accent: #ffffff;
 
   /* Colours: errors */
-  --color-error: #ff8a7e;
-  --color-error-surface: #33201e;
+  --color-error: #9a2f2a;
+  --color-error-surface: #f0dcd2;
 
   /* Borders */
-  --color-line: rgba(237, 237, 237, 0.12);
-  --color-field-border: #85858b;
+  --color-line: rgba(42, 30, 23, 0.18);
+  --color-field-border: #8d7966;
+  --color-button-border: rgba(42, 30, 23, 0.34);
   --border-line: 1px solid var(--color-line);
   --border-field: 1px solid var(--color-field-border);
 
   /* Typography: families */
   --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-display: 'Bodoni Moda', Didot, 'Times New Roman', serif;
 
   /* Typography: sizes */
   --text-xs: 13px;
   --text-sm: 14px;
   --text-base: 16px;
-  --text-heading: 18px;
+  --text-heading: 20px;
   --text-title: 36px;
   --text-headline: 56px;
 
@@ -78,21 +84,16 @@
   --control-height: 44px;
 
   /* Corner radius */
-  --radius-frame: 6px;
-  --radius-control: 8px;
-  --radius-toggle: 10px;
-  --radius-panel: 12px;
+  --radius-control: 2px;
+  --radius-soft: 8px;
   --radius-sheet: 16px;
   --radius-round: 50%;
 
   /* Shadows */
-  --shadow-panel:
-    0 0 0 1px #000, 0 0 0 8px var(--color-raised-1),
-    0 0 0 9px var(--color-line);
-  --shadow-menu: 0 20px 40px rgba(0, 0, 0, 0.5);
+  --shadow-menu: 0 20px 40px rgba(48, 30, 16, 0.28);
   /* Follows the garment's outline, so use it as: filter: var(--shadow-garment) */
-  --shadow-garment: drop-shadow(0 1px 1px rgba(20, 20, 21, 0.22))
-    drop-shadow(0 6px 7px rgba(20, 20, 21, 0.18));
+  --shadow-garment: drop-shadow(1px 1px 1px rgba(48, 30, 16, 0.26))
+    drop-shadow(3px 8px 8px rgba(48, 30, 16, 0.2));
 
   /* Animation */
   --duration-micro: 120ms;

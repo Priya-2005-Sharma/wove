@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { getExtraIds } from '../../domain/outfit/look.js'
 import * as service from '../../services/wardrobeService.js'
 
@@ -44,16 +44,26 @@ export function useCalendar() {
   const [calendar, setCalendar] = useState(null)
   const [hasFailed, setHasFailed] = useState(false)
   const [toast, setToast] = useState(null)
+  const latestRequest = useRef(0)
   const closeToast = useCallback(() => setToast(null), [])
 
+  // Loads everything, and again after each change, also one made in "Your week"
+  // beside this screen. Only the newest answer is used.
   useEffect(() => {
     // Set when the person leaves before the answer arrives.
     let isIgnored = false
-    fetchCalendar().then(
-      (loaded) => !isIgnored && setCalendar(loaded),
-      () => !isIgnored && setHasFailed(true),
-    )
+    function load() {
+      const request = ++latestRequest.current
+      const isNewest = () => !isIgnored && request === latestRequest.current
+      fetchCalendar().then(
+        (loaded) => isNewest() && setCalendar(loaded),
+        () => isNewest() && setHasFailed(true),
+      )
+    }
+    load()
+    const unsubscribe = service.subscribe(load)
     return () => {
+      unsubscribe()
       isIgnored = true
     }
   }, [])
@@ -64,6 +74,8 @@ export function useCalendar() {
     const show = (shown) =>
       setCalendar((current) => ({ ...current, plans: shown }))
 
+    // An answer from before this change would bring the old plans back.
+    latestRequest.current++
     show(plans)
     const undo = () => changePlans(previous, null, plans)
     setToast(text ? { text, onUndo: undo } : null)
@@ -78,12 +90,6 @@ export function useCalendar() {
   async function toggleWorn({ look, occasion }) {
     try {
       await service.toggleWornToday(look.id, occasion, getExtraIds(look))
-      const [wearHistory, context] = await Promise.all([
-        service.getWearHistory(),
-        // Also has the wear history, which decides what is suggested next.
-        service.getLookContext(),
-      ])
-      setCalendar((current) => ({ ...current, wearHistory, context }))
     } catch {
       setToast(FAILED)
     }
