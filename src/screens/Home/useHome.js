@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { getExtraIds } from '../../domain/outfit/look.js'
 import * as wardrobe from '../../services/wardrobeService.js'
 
 // What Home shows for one occasion and weather.
@@ -139,22 +140,17 @@ export function useHome() {
     }))
   }
 
-  // Only one look is worn a day, so a new one replaces the old one.
   function toggleWorn() {
-    const { look, wornToday, choices } = home
-    return update(async () => {
-      if (wornToday) await wardrobe.removeWear(wornToday.id)
-      if (wornToday?.lookId !== look.id) {
-        const extraIds = Object.values(look.extras)
-          .filter(Boolean)
-          .map((piece) => piece.id)
-        await wardrobe.logWear(look.id, choices.occasion, extraIds)
-      }
-      return {
-        wornToday: await wardrobe.getWornToday(),
-        daysSinceWorn: await wardrobe.getDaysSinceWornByPiece(),
-      }
-    })
+    const { look, choices } = home
+    const extraIds = getExtraIds(look)
+    return update(async () => ({
+      wornToday: await wardrobe.toggleWornToday(
+        look.id,
+        choices.occasion,
+        extraIds,
+      ),
+      daysSinceWorn: await wardrobe.getDaysSinceWornByPiece(),
+    }))
   }
 
   // Says why a look is wrong and shows another. Undo brings it back.
@@ -187,6 +183,15 @@ export function useHome() {
     hasFailed,
     toast,
     closeToast,
-    actions: { showLook, moveBy, choose, swap, toggleSaved, toggleWorn, reject },
+    actions: {
+      showLook,
+      showToast: setToast,
+      moveBy,
+      choose,
+      swap,
+      toggleSaved,
+      toggleWorn,
+      reject,
+    },
   }
 }

@@ -6,6 +6,7 @@ import IconButton from '../../components/ui/IconButton.jsx'
 import Lightbox from '../../components/wardrobe/Lightbox.jsx'
 import LookThumb from '../../components/wardrobe/LookThumb.jsx'
 import OutfitFigure from '../../components/wardrobe/OutfitFigure.jsx'
+import PlanForDay from '../../components/wardrobe/PlanForDay.jsx'
 import PieceRow from '../../components/wardrobe/PieceRow.jsx'
 import PlaceholderNote from '../../components/wardrobe/PlaceholderNote.jsx'
 import ReasonChips from '../../components/wardrobe/ReasonChips.jsx'
@@ -107,6 +108,11 @@ function TodaysLook({ home, actions }) {
               >
                 <Icon name="heart" />
               </Button>
+              <PlanForDay
+                lookId={look.id}
+                occasion={choices.occasion}
+                onToast={actions.showToast}
+              />
               <Button
                 ref={rejectButton}
                 aria-label="Not this"

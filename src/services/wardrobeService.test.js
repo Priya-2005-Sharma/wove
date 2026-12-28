@@ -369,3 +369,43 @@ describe('browseLooks', () => {
     await expect(service.browseLooks('nope')).rejects.toThrow()
   })
 })
+
+describe('plans', () => {
+  it('starts with sample plans for the coming days', async () => {
+    const plans = await service.getPlans()
+    expect(plans.map((plan) => plan.date)).toEqual(['2026-12-28', '2026-12-30'])
+  })
+
+  it('replaces all plans, and hands out copies', async () => {
+    const plans = [{ date: '2026-12-29', lookId: SAVED, occasion: null }]
+    await service.savePlans(plans)
+    plans[0].lookId = null
+    expect((await service.getPlans())[0].lookId).toBe(SAVED)
+  })
+
+  it('refuses a wrong date or occasion', async () => {
+    const plan = { date: '2026-12-29', lookId: SAVED, occasion: null }
+    await expect(
+      service.savePlans([{ ...plan, date: 'soon' }]),
+    ).rejects.toThrow('Not a date')
+    await expect(
+      service.savePlans([{ ...plan, occasion: 'nope' }]),
+    ).rejects.toThrow('Unknown occasion')
+    expect(await service.getPlans()).toHaveLength(2)
+  })
+})
+
+describe('toggleWornToday', () => {
+  it('wears one look a day, and takes it off again', async () => {
+    const countBefore = (await service.getWearHistory()).length
+
+    await service.toggleWornToday(SAVED, 'office', ['p11'])
+    const second = await service.toggleWornToday(NEW_LOOK, 'weekend', [])
+    expect(second.lookId).toBe(NEW_LOOK)
+    expect(await service.getWornToday()).toEqual(second)
+    expect(await service.getWearHistory()).toHaveLength(countBefore + 1)
+
+    expect(await service.toggleWornToday(NEW_LOOK, 'weekend', [])).toBeNull()
+    expect(await service.getWearHistory()).toHaveLength(countBefore)
+  })
+})

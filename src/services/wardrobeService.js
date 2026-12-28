@@ -240,6 +240,23 @@ export async function removeSavedLook(lookId) {
   return copy(store.savedLooks)
 }
 
+/* Plans for the coming days */
+
+export async function getPlans() {
+  return copy(store.plans)
+}
+
+// Replaces all plans. A look may name a piece that was deleted: that day then
+// shows as empty, and comes back if the piece does.
+export async function savePlans(plans) {
+  for (const { date, occasion } of plans) {
+    if (Number.isNaN(Date.parse(date))) throw new Error(`Not a date: ${date}`)
+    if (occasion) requireById(mockOccasions, occasion, 'occasion')
+  }
+  store.plans = copy(plans)
+  return copy(store.plans)
+}
+
 /* Wear history */
 
 export async function getWearHistory() {
@@ -292,6 +309,16 @@ export async function logWear(lookId, occasion, extraIds = []) {
   }
   store.wearHistory.push(entry)
   return copy(entry)
+}
+
+// Only one look is worn a day. Another look replaces today's, and the same look
+// again takes it off. Gives today's entry, or null.
+export async function toggleWornToday(lookId, occasion, extraIds) {
+  const worn = await getWornToday()
+  const added =
+    worn?.lookId === lookId ? null : await logWear(lookId, occasion, extraIds)
+  if (worn) await removeWear(worn.id)
+  return added
 }
 
 /* Feedback */

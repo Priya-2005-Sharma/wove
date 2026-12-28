@@ -42,13 +42,23 @@
   position: absolute;
   z-index: 60;
   top: calc(100% + 10px);
-  right: 0;
   min-width: 200px;
   padding: var(--space-8);
   border: var(--border-line);
   border-radius: var(--radius-panel);
   background: var(--color-raised-2);
   box-shadow: var(--shadow-menu);
+}
+
+/* Not on phones, where the list is as wide as the screen */
+@media (min-width: 700px) {
+  .start {
+    left: 0;
+  }
+
+  .end {
+    right: 0;
+  }
 }
 
 .hint {

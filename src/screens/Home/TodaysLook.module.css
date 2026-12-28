@@ -42,7 +42,8 @@
 
 .buttons {
   display: flex;
-  gap: var(--space-12);
+  flex-wrap: wrap;
+  gap: var(--space-8);
 }
 
 .buttons button {

@@ -4,7 +4,9 @@ import Button from '../../components/ui/Button.jsx'
 import ButtonLink from '../../components/ui/ButtonLink.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 import IconButton from '../../components/ui/IconButton.jsx'
+import IconLink from '../../components/ui/IconLink.jsx'
 import GarmentImage from '../../components/wardrobe/GarmentImage.jsx'
+import PlanForDay from '../../components/wardrobe/PlanForDay.jsx'
 import ReasonChips from '../../components/wardrobe/ReasonChips.jsx'
 import {
   EXTRA_PLACES,
@@ -46,14 +48,11 @@ function SidePanel({ studio, outfit, place, pins, actions }) {
       <div className={styles.heading}>
         <h2>{getPlaceLabel(place, piece)}</h2>
         {piece && (
-          <Link
+          <IconLink
             to={`/wardrobe/${piece.id}`}
-            className={styles.details}
-            aria-label={`Details of ${piece.name}`}
-            title="Details"
-          >
-            <Icon name="info" />
-          </Link>
+            icon="info"
+            label={`Details of ${piece.name}`}
+          />
         )}
         <IconButton
           icon="pin"
@@ -116,12 +115,18 @@ function SidePanel({ studio, outfit, place, pins, actions }) {
         <Button
           variant="primary"
           className={`${styles.save} ${isSaved ? styles.saved : ''}`}
+          title={isSaved ? 'Saved' : 'Save this look'}
           aria-pressed={isSaved}
           onClick={actions.toggleSaved}
         >
           <Icon name="heart" />
-          {isSaved ? 'Saved' : 'Save this look'}
+          {isSaved ? 'Saved' : 'Save'}
         </Button>
+        <PlanForDay
+          lookId={look.id}
+          occasion={context.occasion.id}
+          onToast={actions.showToast}
+        />
         <ButtonLink
           to="/studio/looks"
           aria-label={`See all ${lookCount} looks`}

@@ -6,8 +6,16 @@ import Icon from './Icon.jsx'
   A button that opens a short list to choose one thing from. On phones the list
   slides up from the bottom. Keys: arrows move, Enter chooses, Escape closes.
   options: [{ id, label }]
+  align: the side of the button that the list lines up with, 'start' or 'end'
 */
-function ChoiceMenu({ name, value, options, hint, onChange }) {
+function ChoiceMenu({
+  name,
+  value,
+  options,
+  hint,
+  align = 'end',
+  onChange,
+}) {
   const [isOpen, setIsOpen] = useState(false)
   const buttonRef = useRef(null)
   const listRef = useRef(null)
@@ -60,7 +68,10 @@ function ChoiceMenu({ name, value, options, hint, onChange }) {
         <>
           {/* Covers the page, so a click anywhere else closes the list */}
           <div className={styles.veil} onClick={close} />
-          <div className={styles.sheet} onKeyDown={handleKeyDown}>
+          <div
+            className={`${styles.sheet} ${styles[align]}`}
+            onKeyDown={handleKeyDown}
+          >
             {hint && <p className={styles.hint}>{hint}</p>}
             <div role="menu" aria-label={name} ref={listRef}>
               {options.map((option) => (

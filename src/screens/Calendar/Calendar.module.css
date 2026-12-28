@@ -1,0 +1,152 @@
+.quiet {
+  color: var(--color-text-muted);
+}
+
+.calendar {
+  margin: var(--space-8) var(--space-8) var(--space-32);
+  padding: var(--space-8);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week li {
+  border-radius: var(--radius-frame);
+}
+
+.week li + li {
+  border-left: 1px solid var(--color-panel-strip);
+}
+
+.week li[draggable='true'] {
+  cursor: grab;
+}
+
+.week .over {
+  background: #fff;
+}
+
+.day {
+  display: grid;
+  /* Stops a long name such as Wednesday from making the day wider */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  padding: var(--space-20) var(--space-8) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: none;
+  color: var(--color-panel-text);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: inherit;
+}
+
+button.day {
+  cursor: pointer;
+}
+
+[draggable='true'] > button.day {
+  cursor: grab;
+}
+
+.day:hover {
+  background: #fff;
+}
+
+.day[aria-pressed='true'] {
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--color-accent-on-panel);
+}
+
+/* Every day is equally tall, also without a look */
+.figure {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1 / 1.3;
+  margin-bottom: var(--space-12);
+}
+
+.free {
+  display: grid;
+  place-items: center;
+  width: 68%;
+  height: 72%;
+  margin: auto;
+  border: 2px dashed #9a9ca2;
+  border-radius: var(--radius-frame);
+  color: var(--color-panel-text-muted);
+}
+
+.number {
+  color: var(--color-panel-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+.worn {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.week.worn li {
+  border: 0;
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-20) var(--space-8) 0;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  padding: 48px var(--space-20) 60px;
+  text-align: center;
+}
+
+@media (min-width: 700px) and (max-width: 1000px) {
+  .day {
+    padding-inline: var(--space-4);
+    font-size: var(--text-sm);
+  }
+}
+
+/* Phone: the days scroll sideways */
+@media (max-width: 699px) {
+  .calendar {
+    margin: 0 calc(-1 * var(--page-padding)) var(--space-16);
+    padding: var(--space-4);
+  }
+
+  .week {
+    grid-template-columns: repeat(7, 38vw);
+    padding: 0 var(--space-4);
+    overflow-x: auto;
+    scroll-padding-left: var(--space-4);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .week li {
+    scroll-snap-align: start;
+  }
+
+  .week.worn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notes {
+    margin-inline: 0;
+  }
+}

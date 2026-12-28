@@ -1,8 +1,8 @@
 /*
-  MOCK DATA: what the sample person has saved, worn and said.
-  Dates are counted back from today, so the sample never looks out of date.
+  MOCK DATA: what the sample person has saved, planned, worn and said.
+  Dates are counted from today, so the sample never looks out of date.
 */
-import { subtractDays } from '../../domain/dates.js'
+import { addDays, subtractDays } from '../../domain/dates.js'
 
 export function createMockActivity(today) {
   const daysAgo = (days) => subtractDays(today, days)
@@ -11,6 +11,18 @@ export function createMockActivity(today) {
     savedLooks: [
       { lookId: 'top:p2|bottom:p4|layer:p7|shoes:p9', savedOn: daysAgo(6) },
       { lookId: 'top:p1|bottom:p6|layer:-|shoes:p10', savedOn: daysAgo(4) },
+    ],
+    plans: [
+      {
+        date: addDays(today, 1),
+        lookId: 'top:p1|bottom:p5|layer:-|shoes:p9',
+        occasion: null,
+      },
+      {
+        date: addDays(today, 3),
+        lookId: 'top:p2|bottom:p4|layer:p7|shoes:p9',
+        occasion: 'date',
+      },
     ],
     wearHistory: [
       {

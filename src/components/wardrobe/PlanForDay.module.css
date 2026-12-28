@@ -1,0 +1,44 @@
+.button {
+  padding: 0 var(--space-12);
+}
+
+.button[aria-expanded='true'] {
+  background: var(--color-selected);
+}
+
+/* A row of its own, after everything else in the row of buttons */
+.days {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  order: 1;
+  gap: var(--space-4);
+}
+
+.days button {
+  display: grid;
+  place-content: center;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-raised-2);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.days button:hover {
+  background: var(--color-hover);
+}
+
+.days span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Something is planned on this day already */
+.days .taken {
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}

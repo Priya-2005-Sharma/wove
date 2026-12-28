@@ -66,6 +66,14 @@
  */
 
 /**
+ * What is planned for one day.
+ * @typedef {object} DayPlan
+ * @property {string} date
+ * @property {string|null} lookId     Null when nothing is planned
+ * @property {string|null} occasion   Null for the usual occasion of that day
+ */
+
+/**
  * @typedef {object} WearEntry
  * @property {string} id
  * @property {string} lookId

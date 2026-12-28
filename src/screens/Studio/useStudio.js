@@ -163,6 +163,7 @@ export function useStudio() {
       setPlace,
       togglePin,
       toggleSaved,
+      showToast: setToast,
       showAnother,
       showForgotten,
       undo: () => dispatch({ type: 'undo' }),

@@ -16,19 +16,6 @@
   margin-right: auto;
 }
 
-.details {
-  display: grid;
-  place-items: center;
-  width: var(--control-height);
-  height: var(--control-height);
-  border-radius: var(--radius-control);
-  color: var(--color-text-muted);
-}
-
-.details:hover {
-  background: var(--color-raised-3);
-}
-
 .heading .pinned {
   background: #fff;
   color: var(--color-page);
@@ -120,7 +107,14 @@
 
 .actions {
   display: flex;
-  gap: var(--space-12);
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* Less space inside, so that the three buttons fit on one line */
+.actions a,
+.actions .save {
+  padding-inline: var(--space-12);
 }
 
 .save {

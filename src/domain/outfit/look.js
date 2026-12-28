@@ -47,8 +47,15 @@ export function getLookPieces(look) {
   return SLOTS.map((slot) => look.slots[slot]).filter(Boolean)
 }
 
+// The bag and accessory beside a recommended look.
+export function getExtraIds({ extras }) {
+  return Object.values(extras)
+    .filter(Boolean)
+    .map((piece) => piece.id)
+}
+
 // The same for looks with the same main outfit: a dress, or a top and bottom.
-function getOutfitKey({ slots }) {
+export function getOutfitKey({ slots }) {
   return [slots.dress, slots.top, slots.bottom]
     .map((piece) => piece?.id)
     .join()
