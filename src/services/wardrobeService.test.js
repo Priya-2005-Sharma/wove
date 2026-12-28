@@ -332,6 +332,19 @@ describe('profile', () => {
   })
 })
 
+describe('landing page', () => {
+  it('always shows the samples, whatever the person has', async () => {
+    const before = await service.getDemo()
+    await service.deleteAllPieces()
+    expect(await service.getDemo()).toEqual(before)
+    expect(before.pieces.shirt.name).toBe('White poplin shirt')
+    expect(before.trips.map(({ nights }) => nights)).toEqual([2, 4, 6])
+    for (const { pieces } of before.trips) {
+      expect(new Set(pieces.map(({ id }) => id)).size).toBe(pieces.length)
+    }
+  })
+})
+
 describe('setup', () => {
   const answers = {
     occasions: ['date', 'office'],

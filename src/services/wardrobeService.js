@@ -6,6 +6,7 @@
   Every function is async because a real server takes time to answer.
 */
 import { createMockActivity } from '../data/mock/activity.js'
+import { mockDemoIds, mockTripNights } from '../data/mock/demo.js'
 import { mockOccasions, mockWeather } from '../data/mock/occasions.js'
 import { mockPieces } from '../data/mock/pieces.js'
 import { mockPreferences } from '../data/mock/preferences.js'
@@ -23,6 +24,7 @@ import {
   readPastWeek,
   suggestTomorrow,
 } from '../domain/calendar/yourWeek.js'
+import { packTrip } from '../domain/calendar/packTrip.js'
 import { browseLooks as browseLooksIn } from '../domain/outfit/browseLooks.js'
 import { completeLook } from '../domain/outfit/completeLook.js'
 import { findLooksWithPiece } from '../domain/outfit/findLooksWithPiece.js'
@@ -274,6 +276,37 @@ export async function getProfile() {
     examples: Object.fromEntries(examples),
     learning: readLearning(store.pieces, context),
     pieceCount: store.pieces.length,
+  })
+}
+
+/* Landing page */
+
+/*
+  The clothes on the landing page. They are always the samples, never what the
+  person has added.
+    pieces  { shirt, trousers, ... }, see demo.js
+    trips   [{ nights, pieces }], packed by the same rule as the calendar
+*/
+export async function getDemo() {
+  const context = {
+    occasion: mockOccasions[0],
+    weather: requireById(mockWeather, 'cool', 'weather'),
+    preferences: mockPreferences,
+    wearHistory: [],
+    feedback: [],
+    today: getToday(),
+  }
+  return copy({
+    pieces: Object.fromEntries(
+      Object.entries(mockDemoIds).map(([name, id]) => [
+        name,
+        requireById(mockPieces, id, 'piece'),
+      ]),
+    ),
+    trips: mockTripNights.map((nights) => ({
+      nights,
+      pieces: packTrip(nights, mockPieces, context).pieces,
+    })),
   })
 }
 

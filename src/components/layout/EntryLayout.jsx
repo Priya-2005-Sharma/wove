@@ -16,7 +16,7 @@ function EntryLayout() {
   return (
     <>
       <SkipLink />
-      <header className={styles.header}>
+      <header className={onLanding ? styles.overlay : styles.header}>
         <Logo to="/" />
         <div className={styles.actions}>
           {showLogIn && (
@@ -27,7 +27,11 @@ function EntryLayout() {
           {onLanding && <ButtonLink to="/signup">Sign up</ButtonLink>}
         </div>
       </header>
-      <main className={styles.main} id="main" tabIndex={-1}>
+      <main
+        className={onLanding ? styles.wide : styles.main}
+        id="main"
+        tabIndex={-1}
+      >
         <Outlet />
       </main>
       <ScrollRestoration />

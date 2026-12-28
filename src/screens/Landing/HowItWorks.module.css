@@ -1,0 +1,246 @@
+.how {
+  background: #4c4e3a;
+  color: var(--color-page);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(20px, 2.5vw, 40px);
+}
+
+.pair figure {
+  margin: 0;
+}
+
+.pair figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-16);
+  margin-top: var(--space-20);
+  color: #eae3d2;
+}
+
+.pair figcaption b {
+  color: var(--color-page);
+  font: var(--weight-medium) 24px/1.2 var(--font-display);
+}
+
+.photo,
+.sky {
+  position: relative;
+  height: clamp(400px, 40vw, 580px);
+  overflow: hidden;
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.before,
+.after {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-24) 11%;
+}
+
+/* A brown bedspread */
+.before {
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.035) 0 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(
+      104deg,
+      #5a4333 0%,
+      #6a5140 20%,
+      #4d392c 27%,
+      #654c3b 56%,
+      #503b2d 63%,
+      #614838 100%
+    );
+}
+
+.after {
+  background: var(--color-page);
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.photo input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  /* Lets a finger still scroll the page */
+  touch-action: pan-y;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--color-highlight);
+  box-shadow: 0 0 0 1px rgba(20, 20, 21, 0.35);
+  pointer-events: none;
+}
+
+.line svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: content-box;
+  padding: var(--space-12);
+  border-radius: var(--radius-round);
+  background: var(--color-highlight);
+  box-shadow:
+    0 0 0 1px rgba(20, 20, 21, 0.35),
+    0 4px 12px rgba(20, 20, 21, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.photo input:focus-visible + .line svg {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.sky {
+  transition: background-color var(--duration-long);
+}
+
+.rain {
+  background: #cfcbbe;
+}
+
+.cold {
+  background: #d9d5cb;
+}
+
+.warm,
+.hot {
+  background: #f8f1df;
+}
+
+/* Stripes of sun */
+.sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    118deg,
+    rgba(214, 170, 96, 0.3) 0 84px,
+    transparent 84px 104px
+  );
+  filter: blur(3px);
+  opacity: 0;
+  transition: opacity var(--duration-long);
+}
+
+.warm::before {
+  opacity: 0.6;
+}
+
+.hot::before {
+  opacity: 1;
+}
+
+.degrees {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-20);
+  left: 28px;
+  font: var(--weight-medium) clamp(64px, 6vw, 88px) / 1.08 var(--font-display);
+}
+
+.dressed {
+  position: absolute;
+  top: 28px;
+  right: 6%;
+  bottom: 104px;
+  aspect-ratio: 1 / 1.13;
+  max-width: 88%;
+}
+
+.weather {
+  position: absolute;
+  right: var(--space-16);
+  bottom: var(--space-16);
+  left: var(--space-16);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-selected);
+}
+
+.weather button {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.weather button:hover {
+  background: var(--color-raised-1);
+}
+
+.weather button[aria-pressed='true'] {
+  background: var(--color-page);
+  color: var(--color-accent);
+}
+
+@media (max-width: 1000px) {
+  .pair {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .photo,
+  .sky {
+    height: 440px;
+  }
+
+  .pair figcaption {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .degrees {
+    left: var(--space-20);
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 699px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  .photo,
+  .sky {
+    height: 400px;
+  }
+
+  .pair figcaption {
+    margin-top: var(--space-12);
+  }
+}
+
+/* The narrowest phones: wide enough buttons for a finger */
+@media (max-width: 359px) {
+  .weather {
+    right: var(--space-4);
+    left: var(--space-4);
+  }
+}

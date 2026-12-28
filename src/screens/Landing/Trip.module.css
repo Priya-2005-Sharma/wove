@@ -1,0 +1,131 @@
+.lengths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.lengths button {
+  min-height: var(--control-height);
+  padding: 0 var(--space-16);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.lengths button:hover {
+  border-color: var(--color-line);
+}
+
+.lengths button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Leather, with a row of stitches */
+.suitcase {
+  position: relative;
+  padding: var(--space-20);
+  border-radius: 20px;
+  background: #4a3326;
+  box-shadow: 0 20px 32px rgba(60, 38, 20, 0.3);
+}
+
+.suitcase::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed #b08e6b;
+  border-radius: 14px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.suitcase ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-20) var(--space-12);
+  border-radius: var(--radius-soft);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.3) 0 1px,
+      transparent 1px 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(60, 38, 20, 0.05) 0 1px,
+      transparent 1px 14px
+    ),
+    #dccfb9;
+  box-shadow: inset 0 10px 22px rgba(48, 30, 16, 0.24);
+  list-style: none;
+}
+
+/* Two straps */
+.suitcase ul::before,
+.suitcase ul::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(33.333% - 12px);
+  width: 24px;
+  background:
+    linear-gradient(#f6f1e7, #a89784 48%, #8b7865 52%, #d2c5b1) center / 100%
+      32px no-repeat,
+    #6b4a35;
+  box-shadow: 0 3px 8px rgba(12, 16, 22, 0.35);
+}
+
+.suitcase ul::after {
+  left: calc(66.666% - 12px);
+}
+
+.suitcase li {
+  height: 216px;
+  padding: var(--space-12) var(--space-16);
+}
+
+@media (max-width: 1000px) {
+  .suitcase ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 699px) {
+  .lengths {
+    margin-left: calc(-1 * var(--space-16));
+    gap: 0;
+  }
+
+  .suitcase {
+    padding: var(--space-16);
+  }
+
+  .suitcase::before {
+    inset: 7px;
+  }
+
+  .suitcase ul {
+    padding: var(--space-12) var(--space-4);
+  }
+
+  .suitcase ul::before,
+  .suitcase ul::after {
+    left: calc(33.333% - 8px);
+    width: 16px;
+  }
+
+  .suitcase ul::after {
+    left: calc(66.666% - 8px);
+  }
+
+  .suitcase li {
+    height: 156px;
+  }
+}

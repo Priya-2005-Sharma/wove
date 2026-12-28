@@ -1,0 +1,88 @@
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: var(--border-line);
+  border-bottom: var(--border-line);
+  list-style: none;
+}
+
+.week li {
+  padding: var(--space-20) clamp(12px, 1.4vw, 24px) var(--space-16);
+}
+
+.week li + li {
+  border-left: var(--border-line);
+}
+
+.week h3 {
+  font-size: clamp(22px, 2vw, 32px);
+}
+
+.plan {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-4) 0 var(--space-20);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.foot button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--color-button-border);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.foot button:hover {
+  background: var(--color-text);
+  color: var(--color-page);
+}
+
+.foot svg {
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+.foot button:hover svg {
+  transform: rotate(180deg);
+}
+
+/* Smaller screens: the days scroll sideways, and stop at a whole day */
+@media (max-width: 1000px) {
+  .week {
+    display: flex;
+    margin: 0 calc(-1 * var(--edge));
+    overflow-x: auto;
+    scroll-padding-left: var(--edge);
+    scroll-snap-type: x mandatory;
+  }
+
+  .week li {
+    flex: 0 0 min(62vw, 280px);
+    scroll-snap-align: start;
+  }
+
+  .week li:first-child {
+    padding-left: var(--edge);
+  }
+}

@@ -1,0 +1,142 @@
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-32) 64px;
+  margin-top: var(--gap);
+  padding: clamp(64px, 7vw, 112px) var(--edge) 0;
+  overflow: hidden;
+  background: var(--color-panel-strip);
+}
+
+.closing h2 {
+  max-width: 12ch;
+  font-size: clamp(48px, 7.6vw, 136px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: wrap;
+}
+
+.closing .start {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.closing .start:hover,
+.closing .start:focus-visible {
+  background: var(--color-sidebar);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.closing .list {
+  margin-top: var(--space-24);
+  color: #4f3f32;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.list svg {
+  flex: none;
+}
+
+/* The five pieces, standing behind the footer */
+.row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: clamp(220px, 25vw, 400px);
+  margin: var(--space-16) -1% 0;
+}
+
+.row span {
+  min-width: 0;
+}
+
+.row > span > * {
+  height: clamp(250px, 29vw, 470px);
+  margin: 0 -6%;
+  width: 112%;
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+.row > span:hover > * {
+  transform: translateY(-10px) rotate(-1deg);
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+  padding: var(--space-24) var(--edge);
+  background: var(--color-sidebar);
+  color: #cdbfab;
+  font-size: var(--text-sm);
+}
+
+.footer button {
+  min-height: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-page);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.footer :focus-visible {
+  outline-color: #fff;
+}
+
+.quiet {
+  color: var(--color-text-muted);
+}
+
+.good {
+  align-self: flex-start;
+}
+
+@media (max-width: 1000px) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    height: 36vw;
+    margin: 0 -4%;
+  }
+
+  .row > span > * {
+    width: 148%;
+    height: 44vw;
+    margin: 0 -24%;
+  }
+}
+
+@media (max-width: 699px) {
+  .closing h2 {
+    font-size: 14vw;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}

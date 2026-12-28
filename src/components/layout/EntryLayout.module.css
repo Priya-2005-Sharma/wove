@@ -7,6 +7,31 @@
   padding: var(--space-16) var(--space-32);
 }
 
+/* The landing page has a dark picture behind the header, so its text is light */
+.overlay {
+  --color-text: #f4eee3;
+  --color-button-border: rgba(244, 238, 227, 0.5);
+  --color-hover: rgba(244, 238, 227, 0.16);
+  position: absolute;
+  z-index: 12;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16) max(40px, 3.6vw);
+}
+
+.overlay :focus-visible {
+  outline-color: #fff;
+}
+
+/* Lines up the logo's drawing with the text below */
+.overlay > :first-child {
+  margin-left: calc(-1 * var(--space-12));
+}
+
 .actions {
   display: flex;
   align-items: center;
@@ -27,6 +52,16 @@
   margin: 0 auto;
   padding: 0 var(--page-padding) var(--space-40);
   outline: none;
+}
+
+.wide {
+  outline: none;
+}
+
+@media (max-width: 1000px) {
+  .overlay {
+    padding: var(--space-12) var(--space-20);
+  }
 }
 
 @media (max-width: 699px) {

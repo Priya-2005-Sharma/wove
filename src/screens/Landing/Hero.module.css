@@ -1,0 +1,372 @@
+/*
+  A dark room, drawn with gradients: a plaster wall, light from a window, a
+  floor and a clothes rail. The places come from the design.
+*/
+.hero {
+  --ivory: var(--color-page);
+  --height: max(520px, min(100vh, 56.25vw));
+  position: relative;
+  height: var(--height);
+  overflow: hidden;
+  background: #2b231d;
+  color: var(--ivory);
+}
+
+.hero :focus-visible {
+  outline-color: #fff;
+}
+
+.copy {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  bottom: 0;
+  left: var(--edge);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 31vw;
+  padding-top: var(--space-40);
+}
+
+.copy h1 {
+  font-size: clamp(46px, 5.1vw, 104px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+.copy p {
+  max-width: 25em;
+  margin: var(--space-28) 0 var(--space-32);
+  color: #e4d9c7;
+  font-size: 20px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-16) var(--space-28);
+}
+
+.tryIt {
+  min-height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 238, 227, 0.5);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tryIt:hover {
+  border-color: var(--ivory);
+}
+
+.room {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 46% 74% at 60% 38%,
+    #7b6552,
+    #57463a 48%,
+    #2b231d
+  );
+}
+
+/* Six panes of light, thrown across the wall */
+.light {
+  position: absolute;
+  top: 5%;
+  left: 40%;
+  width: 34%;
+  height: 72%;
+  background: linear-gradient(100deg, rgba(255, 229, 184, 0.34), transparent);
+  filter: blur(4px);
+  mask:
+    linear-gradient(90deg, #000 47%, transparent 47% 52%, #000 52%),
+    linear-gradient(
+      #000 31%,
+      transparent 31% 34%,
+      #000 34% 65%,
+      transparent 65% 68%,
+      #000 68%
+    );
+  mask-composite: intersect;
+  transform: skew(-14deg, 5deg);
+}
+
+.floor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 19%;
+  border-top: 1px solid rgba(244, 238, 227, 0.1);
+  background: linear-gradient(rgba(24, 18, 14, 0.5), rgba(24, 18, 14, 0.85));
+}
+
+.outfit {
+  position: absolute;
+  z-index: 3;
+  top: 13%;
+  left: 52%;
+  height: 66%;
+  aspect-ratio: 1 / 1.13;
+  transform: translateX(-50%);
+}
+
+/* A piece that was just put on drops into place */
+.outfit > * > * {
+  animation: arrive var(--duration-long) var(--ease-out) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+.rail {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 0;
+  left: 67%;
+  height: 5px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(#d2b48a, #7d5f3f);
+  box-shadow: 0 10px 12px rgba(0, 0, 0, 0.35);
+}
+
+.rail button {
+  position: absolute;
+  top: 20%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* It hangs over the rail, and its shoulders are inside the clothes */
+.hanger {
+  position: absolute;
+  top: calc(var(--height) * -0.056);
+  left: 50%;
+  height: calc(var(--height) * 0.085);
+  fill: none;
+  stroke: #c9ab82;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateX(-50%);
+}
+
+.rail button > span {
+  position: relative;
+  transition:
+    opacity var(--duration-short),
+    transform var(--duration-short) var(--ease-out);
+}
+
+.rail button:hover > span {
+  transform: translate(-5px, 3px);
+}
+
+/* What is worn is not on the rail */
+.rail button[aria-pressed='true'] > span {
+  opacity: 0;
+}
+
+.rail button[aria-pressed='true']:hover > span {
+  opacity: 0.3;
+}
+
+.rail .sweater {
+  left: 68.5%;
+  height: 21%;
+  aspect-ratio: 1;
+}
+
+.rail .shirt {
+  left: 74.5%;
+  height: 21%;
+  aspect-ratio: 1;
+}
+
+.rail .trench {
+  left: 80.5%;
+  height: 29%;
+  aspect-ratio: 0.72;
+}
+
+.rail .trousers {
+  left: 87%;
+  height: 29%;
+  aspect-ratio: 0.52;
+}
+
+.rail .skirt {
+  left: 91%;
+  height: 23%;
+  aspect-ratio: 0.68;
+}
+
+.switcher {
+  position: absolute;
+  z-index: 6;
+  right: var(--edge);
+  bottom: 4.5%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+}
+
+.switcher p {
+  min-width: 150px;
+  color: #e4d9c7;
+  text-align: center;
+}
+
+.switcher b {
+  display: block;
+  color: var(--ivory);
+  font: var(--weight-medium) 24px/1.2 var(--font-display);
+}
+
+.switcher button {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid rgba(244, 238, 227, 0.4);
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.switcher button:hover {
+  background: var(--ivory);
+  color: var(--color-text);
+}
+
+.tiles,
+.tiles .hanger {
+  display: none;
+}
+
+/* Tablet and phone: the words, the room and the pieces below each other */
+@media (max-width: 1000px) {
+  .hero {
+    height: auto;
+  }
+
+  .copy {
+    position: relative;
+    left: auto;
+    width: auto;
+    padding: 88px var(--edge) var(--space-20);
+  }
+
+  .copy h1 {
+    font-size: clamp(56px, 8.4vw, 76px);
+  }
+
+  .copy p {
+    max-width: none;
+    margin: var(--space-16) 0 var(--space-24);
+    font-size: var(--text-base);
+  }
+
+  .room {
+    position: relative;
+    inset: auto;
+    height: min(92vw, 760px);
+    background: radial-gradient(
+      ellipse 70% 62% at 50% 44%,
+      #7b6552,
+      #57463a 48%,
+      #2b231d
+    );
+  }
+
+  .light {
+    left: 18%;
+    width: 64%;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .outfit {
+    top: 5%;
+    left: 50%;
+    height: 74%;
+  }
+
+  .switcher {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    justify-content: center;
+    padding: var(--space-8) 0;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-8);
+    padding: var(--space-8) var(--edge) var(--space-24);
+  }
+
+  .tiles button {
+    height: clamp(76px, 20vw, 128px);
+    padding: var(--space-8) 6px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: #5a4738;
+    cursor: pointer;
+  }
+
+  .tiles button[aria-pressed='true'] {
+    background: var(--ivory);
+  }
+}
+
+@media (max-width: 699px) {
+  .copy {
+    padding-bottom: var(--space-4);
+  }
+
+  .copy h1 {
+    font-size: clamp(36px, 10.8vw, 72px);
+  }
+
+  .copy p {
+    margin: var(--space-12) 0 var(--space-20);
+  }
+
+  .links > :first-child {
+    flex: 1;
+  }
+
+  .tryIt {
+    display: none;
+  }
+
+  .room {
+    height: 122vw;
+  }
+}
