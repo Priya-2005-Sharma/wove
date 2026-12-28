@@ -47,5 +47,8 @@ export function useYourWeek() {
     }
   }
 
-  return { week, toast, closeToast, plan }
+  // For a message that must stay while the screen changes.
+  const say = useCallback((text) => setToast({ text }), [])
+
+  return { week, toast, closeToast, plan, say }
 }

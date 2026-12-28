@@ -49,6 +49,71 @@ describe('pieces', () => {
   })
 })
 
+describe('adding a piece', () => {
+  const draft = {
+    category: 'top',
+    subcategory: 'shirt',
+    color: 'blue',
+    pattern: 'solid',
+    warmth: null,
+    name: '',
+    photo: null,
+  }
+
+  it('puts the piece first and tells the other screens', async () => {
+    const listener = vi.fn()
+    service.subscribe(listener)
+    const piece = await service.addPiece(draft)
+
+    expect(piece).toMatchObject({ id: 'p22', name: 'Blue shirt' })
+    expect((await service.getPieces())[0]).toEqual(piece)
+    expect(listener).toHaveBeenCalledOnce()
+  })
+
+  it('previews without adding, and counts what adding really brings', async () => {
+    const preview = await service.previewPiece(draft)
+    expect(await service.getPieces()).toHaveLength(21)
+    expect(preview.duplicate).toBeNull()
+    expect(preview.lookCount).toBeGreaterThan(0)
+    expect(preview.examples).toHaveLength(2)
+
+    const { id } = await service.addPiece(draft)
+    const looks = await service.getLooks()
+    const made = looks.filter((look) => look.slots.top?.id === id)
+    expect(preview.lookCount).toBeLessThanOrEqual(made.length)
+  })
+
+  it('finds a piece like it, but not one that is put away', async () => {
+    const white = await service.previewPiece({ ...draft, color: 'white' })
+    expect(white.duplicate.name).toBe('White poplin shirt')
+    const green = await service.previewPiece({ ...draft, color: 'green' })
+    expect(green.duplicate).toBeNull()
+  })
+
+  it('never uses an id twice, so Undo can bring a piece back', async () => {
+    const first = await service.addPiece(draft)
+    const deleted = await service.deletePiece(first.id)
+    const second = await service.addPiece(draft)
+    await service.restorePiece(deleted)
+
+    expect(second.id).not.toBe(first.id)
+    expect(await service.getPieces()).toHaveLength(23)
+  })
+
+  it('adds nothing when an answer is not allowed', async () => {
+    await expect(
+      service.addPiece({ ...draft, color: 'gold' }),
+    ).rejects.toThrow('Unknown colour: gold')
+    expect(await service.getPieces()).toHaveLength(21)
+  })
+
+  it('has samples that the form can add', async () => {
+    for (const sample of await service.getSamples()) {
+      await expect(service.previewPiece(sample)).resolves.toBeTruthy()
+    }
+  })
+})
+
 describe('what Piece details needs', () => {
   it('renames a piece', async () => {
     await service.renamePiece('p1', '  Red jumper ')

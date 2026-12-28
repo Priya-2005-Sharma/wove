@@ -67,6 +67,18 @@ const shapes = {
       <circle cx="15.5" cy="9" r="1.2" />
     </>
   ),
+  camera: (
+    <>
+      <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" />
+      <circle cx="12" cy="13.5" r="3" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
   silhouette: (
     <path
       d="M8 4L4 8l2 3 2-1v3l-1 7h4l1-5 1 5h4l-1-7v-3l2 1 2-3-4-4c-1 1.5-2.3 2-4 2s-3-.5-4-2z"

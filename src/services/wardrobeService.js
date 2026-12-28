@@ -9,6 +9,7 @@ import { createMockActivity } from '../data/mock/activity.js'
 import { mockOccasions, mockWeather } from '../data/mock/occasions.js'
 import { mockPieces } from '../data/mock/pieces.js'
 import { mockPreferences } from '../data/mock/preferences.js'
+import { mockSamples } from '../data/mock/samples.js'
 import {
   AVAILABILITY,
   COMFORT,
@@ -33,6 +34,8 @@ import { recommendLooks } from '../domain/outfit/recommendLooks.js'
 import { getDaysSinceWorn } from '../domain/outfit/scoreLook.js'
 import { swapPiece as swapPieceInLook } from '../domain/outfit/swapPiece.js'
 import { countWears } from '../domain/wardrobe/countWears.js'
+import { createPiece, findDuplicate } from '../domain/wardrobe/createPiece.js'
+import { findNewLooks, pickExamples } from '../domain/wardrobe/findNewLooks.js'
 import { readInsights } from '../domain/wardrobe/readInsights.js'
 
 const store = {
@@ -94,6 +97,17 @@ function requireById(list, id, name) {
 function getNextId(letter, entries) {
   const numbers = entries.map((entry) => Number(entry.id.slice(1)))
   return `${letter}${Math.max(0, ...numbers) + 1}`
+}
+
+// Every occasion the person dresses for, in any weather. New looks are counted
+// for these: [{ occasion, weather }]
+function getSituations() {
+  return store.preferences.preferredOccasions.flatMap((id) =>
+    mockWeather.map((weather) => ({
+      occasion: requireById(mockOccasions, id, 'occasion'),
+      weather,
+    })),
+  )
 }
 
 // Everything the outfit rules need to know besides the pieces. Without an
@@ -170,6 +184,43 @@ export async function restorePiece({ piece, position, savedLooks }) {
   store.pieces.splice(position, 0, copy(piece))
   store.savedLooks.push(...copy(savedLooks))
   announceChange()
+}
+
+/* Adding a piece. For the draft, see createPiece. */
+
+// Clothes to try the form with, when there is no photo to hand.
+export async function getSamples() {
+  return copy(mockSamples)
+}
+
+/*
+  What a draft would bring, without adding it:
+    duplicate  a piece like it that is already there, or null
+    lookCount  how many new looks it makes
+    examples   the best two of them
+*/
+export async function previewPiece(draft) {
+  const piece = { ...createPiece(draft), id: 'new' }
+  const context = createContext({})
+  const looks = findNewLooks(piece, store.pieces, context, getSituations())
+  return copy({
+    duplicate: findDuplicate(piece, store.pieces),
+    lookCount: looks.length,
+    examples: pickExamples(looks, context, 2),
+  })
+}
+
+// Ids are never used twice. A deleted piece can come back with Undo, and the
+// wear history still names it.
+let nextPieceNumber = Number(getNextId('p', store.pieces).slice(1))
+
+// The newest piece comes first in the wardrobe.
+export async function addPiece(draft) {
+  const piece = { ...createPiece(draft), id: `p${nextPieceNumber}` }
+  nextPieceNumber += 1
+  store.pieces.unshift(piece)
+  announceChange()
+  return copy(piece)
 }
 
 /* Occasions and weather to choose from */
@@ -340,19 +391,12 @@ export async function getTimesWornByPiece() {
 }
 
 /*
-  What Insights shows: see readInsights. New looks are counted for the occasions
-  the person dresses for, in any weather. It also gives "missing", the categories
+  What Insights shows: see readInsights. It also gives "missing", the categories
   that stop any look from being made.
 */
 export async function getInsights() {
-  const situations = store.preferences.preferredOccasions.flatMap((id) =>
-    mockWeather.map((weather) => ({
-      occasion: requireById(mockOccasions, id, 'occasion'),
-      weather,
-    })),
-  )
   return copy({
-    ...readInsights(store.pieces, createContext({}), situations),
+    ...readInsights(store.pieces, createContext({}), getSituations()),
     missing: getMissingCategories(store.pieces),
   })
 }

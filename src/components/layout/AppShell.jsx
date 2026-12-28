@@ -13,7 +13,7 @@ import styles from './AppShell.module.css'
 // The frame around every screen inside the app.
 function AppShell() {
   useFocusHeading()
-  const { week, toast, closeToast, plan } = useYourWeek()
+  const { week, toast, closeToast, plan, say } = useYourWeek()
 
   // On phones the design hides "Add clothes" in Look Studio to free up space.
   const inStudio = useMatch('/studio')
@@ -34,8 +34,9 @@ function AppShell() {
         </ButtonLink>
       </aside>
       <main className={styles.main} id="main" tabIndex={-1}>
-        {/* The current screen appears here. Home also shows the week. */}
-        <Outlet context={{ week, planDay: plan }} />
+        {/* The current screen appears here. Home also shows the week, and Add
+            clothes leaves a message for the next screen. */}
+        <Outlet context={{ week, planDay: plan, say }} />
       </main>
       <Toast toast={toast} onClose={closeToast} />
       <ScrollRestoration />

@@ -1,8 +1,5 @@
 import { CATEGORIES } from '../catalog.js'
-import { generateLooks } from '../outfit/generateLooks.js'
-import { getLookPieces } from '../outfit/look.js'
-import { matchesPreferences } from '../outfit/matchPieces.js'
-import { scoreLook } from '../outfit/scoreLook.js'
+import { findNewLooks } from './findNewLooks.js'
 
 /*
   The pieces to try out, from the Variant B design: something simple in each
@@ -15,9 +12,6 @@ const IDEAS = [
   { category: 'shoes', name: 'shoes', warmth: 1, formality: 1.8 },
 ]
 const IDEA_COLORS = ['navy', 'white', 'black']
-
-// A look counts when none of these found a problem.
-const RULES = ['occasion', 'warmth', 'season', 'colors']
 
 function createPiece({ category, name, warmth, formality }, color) {
   return {
@@ -39,46 +33,23 @@ function createPiece({ category, name, warmth, formality }, color) {
   The one new piece that would add the most looks:
   { category, name, color, lookCount }. Null when nothing would add any.
 
-  It really puts each idea in the wardrobe and counts the looks made with it
-  that suit at least one of the situations. Colours the person avoids are left
-  out, and so is anything they already own in that colour.
+  Each idea is counted with findNewLooks, which leaves out colours the person
+  avoids. Anything they already own in that colour is left out too.
 
   situations: [{ occasion, weather }]
 */
 export function suggestAddition(pieces, context, situations) {
-  // Clothes in the laundry come back, so they count as wearable here.
-  const wearable = pieces
-    .filter((piece) => matchesPreferences(piece, context.preferences))
-    .map((piece) =>
-      piece.availability === 'laundry'
-        ? { ...piece, availability: 'available' }
-        : piece,
-    )
   const isOwned = ({ category, primaryColor }) =>
     pieces.some(
       (piece) =>
         piece.category === category && piece.primaryColor === primaryColor,
     )
-  const suits = (look) =>
-    situations.some((situation) =>
-      scoreLook(look, { ...context, ...situation }).reasons.every(
-        ({ rule, ok }) => ok || !RULES.includes(rule),
-      ),
-    )
-
   let best = null
   for (const idea of IDEAS) {
     for (const color of IDEA_COLORS) {
       const piece = createPiece(idea, color)
-      if (isOwned(piece) || !matchesPreferences(piece, context.preferences)) {
-        continue
-      }
-      const others = wearable.filter(
-        ({ category }) => category !== idea.category,
-      )
-      const lookCount = generateLooks([...others, piece]).filter(
-        (look) => getLookPieces(look).includes(piece) && suits(look),
-      ).length
+      if (isOwned(piece)) continue
+      const lookCount = findNewLooks(piece, pieces, context, situations).length
       if (lookCount > (best?.lookCount ?? 0)) {
         best = { category: idea.category, name: idea.name, color, lookCount }
       }

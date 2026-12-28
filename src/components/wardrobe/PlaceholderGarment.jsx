@@ -5,7 +5,8 @@ import { placeholderShapes } from './placeholderShapes.js'
 
 const SECOND_SHOE = 'translate(0 52)'
 
-// Small tiles that repeat across the garment, drawn in the secondary colour.
+// Small tiles that repeat across the garment, drawn in the secondary colour
+// or, without one, in the colour of the seams.
 const patternTiles = {
   striped: <path d="M0 2H10" strokeWidth="3" />,
   checked: <path d="M0 5H10M5 0V10" strokeWidth="2" />,
@@ -45,7 +46,10 @@ function PlaceholderGarment({ piece }) {
           width="10"
           height="10"
           patternUnits="userSpaceOnUse"
-          stroke={GARMENT_COLORS[piece.secondaryColor ?? 'white']}
+          stroke={
+            GARMENT_COLORS[piece.secondaryColor] ??
+            getSeamColor(piece.primaryColor)
+          }
         >
           {tile}
         </pattern>

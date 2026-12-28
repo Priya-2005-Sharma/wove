@@ -1,0 +1,123 @@
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: start;
+  gap: 44px;
+}
+
+.screen .panel {
+  height: clamp(420px, calc(100vh - 140px), 620px);
+  padding: var(--space-16);
+}
+
+.panel > * {
+  position: relative;
+}
+
+.photo,
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-12);
+  object-fit: contain;
+}
+
+.drawing {
+  padding: var(--space-40);
+}
+
+.note {
+  margin-top: var(--space-12);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.side h2 {
+  outline: none;
+}
+
+.quiet,
+.private {
+  color: var(--color-text-muted);
+}
+
+.private {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.private svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.samples {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.samples button {
+  width: 88px;
+  height: 104px;
+  padding: var(--space-12);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-panel-cell);
+  cursor: pointer;
+}
+
+.samples button:hover {
+  background: var(--color-highlight);
+}
+
+.pair {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.pair > span {
+  display: block;
+  width: 140px;
+  height: 160px;
+  padding: var(--space-12);
+  background: var(--color-panel-cell);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.actions button {
+  cursor: pointer;
+}
+
+/* Smaller desktop */
+@media (max-width: 1240px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--space-32);
+  }
+}
+
+/* Phone: the picture goes on top */
+@media (max-width: 699px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-20);
+  }
+
+  .screen .panel {
+    height: 320px;
+  }
+}
