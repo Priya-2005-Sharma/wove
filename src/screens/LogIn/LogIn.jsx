@@ -1,13 +1,10 @@
-import PlaceholderScreen from '../../components/layout/PlaceholderScreen.jsx'
+import { useNavigate } from 'react-router'
+import AccountScreen from '../Account/AccountScreen.jsx'
 
+// The look of logging in. It checks no account, and goes on to Home.
 function LogIn() {
-  return (
-    <PlaceholderScreen
-      name="Log in"
-      title="Welcome back"
-      links={[{ to: '/home', label: 'Continue to Home' }]}
-    />
-  )
+  const navigate = useNavigate()
+  return <AccountScreen isNew={false} onDone={() => navigate('/home')} />
 }
 
 export default LogIn

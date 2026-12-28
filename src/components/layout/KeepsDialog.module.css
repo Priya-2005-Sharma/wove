@@ -1,0 +1,7 @@
+.quiet {
+  color: var(--color-text-muted);
+}
+
+.good {
+  align-self: flex-start;
+}

@@ -1,0 +1,91 @@
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form label {
+  align-self: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-16);
+  border: var(--border-field);
+  border-radius: var(--radius-control);
+  background: var(--color-highlight);
+  color: var(--color-text);
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+
+.form input:hover {
+  background: #fff;
+}
+
+.form input[aria-invalid='true'] {
+  border-color: var(--color-error);
+  background: var(--color-error-surface);
+}
+
+/* Always as tall as one line, so that nothing jumps when an error appears */
+.error {
+  min-height: 26px;
+  padding-top: 2px;
+  color: var(--color-error);
+}
+
+.password {
+  position: relative;
+}
+
+/* Room for the button, which lies on top of the field */
+.password input {
+  padding-right: 72px;
+}
+
+.password button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0 var(--space-12);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+/* --thread is the colour of the part that is sewn */
+.stitches,
+.sewn {
+  --thread: var(--color-accent);
+  position: relative;
+  height: 4px;
+  margin: var(--space-8) 2px 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-panel-strip) 0 10px,
+    transparent 10px 16px
+  );
+}
+
+.sewn {
+  --thread: var(--color-text);
+}
+
+.stitches::after,
+.sewn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--thread) 0 10px,
+    transparent 10px 16px
+  );
+  clip-path: inset(0 calc((1 - var(--filled)) * 100%) 0 0);
+  transition: clip-path var(--duration-short) var(--ease-out);
+}

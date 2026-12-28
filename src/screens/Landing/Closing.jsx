@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react'
-import Button from '../../components/ui/Button.jsx'
-import Dialog from '../../components/ui/Dialog.jsx'
-import Icon from '../../components/ui/Icon.jsx'
+import { useState } from 'react'
+import KeepsDialog from '../../components/layout/KeepsDialog.jsx'
+import IconList from '../../components/ui/IconList.jsx'
 import GarmentImage from '../../components/wardrobe/GarmentImage.jsx'
 import styles from './Closing.module.css'
 import { RAIL } from './demo.js'
@@ -12,15 +11,10 @@ const PROMISES = [
   { icon: 'photo', text: 'Your photos stay with you' },
   { icon: 'trash', text: 'Delete means delete' },
 ]
-const KEPT = [
-  { icon: 'camera', text: 'Photos of your clothes' },
-  { icon: 'heart', text: 'Looks you save, plan and wear' },
-]
 
 // The last invitation, and the footer.
 function Closing({ pieces }) {
   const [isOpen, setIsOpen] = useState(false)
-  const dialogRef = useRef(null)
 
   return (
     <>
@@ -28,7 +22,9 @@ function Closing({ pieces }) {
         <h2>Your clothes are already good</h2>
         <div>
           <StartLink className={styles.start} />
-          <List items={PROMISES} />
+          <div className={styles.promises}>
+            <IconList items={PROMISES} />
+          </div>
         </div>
         <div className={styles.row} aria-hidden="true">
           {RAIL.map((name) => (
@@ -46,38 +42,8 @@ function Closing({ pieces }) {
         </button>
       </footer>
 
-      {isOpen && (
-        <Dialog
-          ref={dialogRef}
-          title="What Wove keeps"
-          onClose={() => setIsOpen(false)}
-        >
-          <List items={[...KEPT, ...PROMISES.slice(1)]} />
-          <p className={styles.quiet}>Prototype: nothing leaves this page.</p>
-          <Button
-            variant="primary"
-            className={styles.good}
-            data-first
-            onClick={() => dialogRef.current.close()}
-          >
-            Good
-          </Button>
-        </Dialog>
-      )}
+      {isOpen && <KeepsDialog onClose={() => setIsOpen(false)} />}
     </>
-  )
-}
-
-function List({ items }) {
-  return (
-    <ul className={styles.list}>
-      {items.map(({ icon, text }) => (
-        <li key={text}>
-          <Icon name={icon} />
-          {text}
-        </li>
-      ))}
-    </ul>
   )
 }
 

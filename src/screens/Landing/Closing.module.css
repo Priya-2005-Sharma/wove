@@ -27,28 +27,9 @@
   background: var(--color-sidebar);
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.closing .list {
+.promises {
   margin-top: var(--space-24);
   color: #4f3f32;
-}
-
-.list li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-}
-
-.list svg {
-  flex: none;
 }
 
 /* The five pieces, standing behind the footer */
@@ -103,14 +84,6 @@
 
 .footer :focus-visible {
   outline-color: #fff;
-}
-
-.quiet {
-  color: var(--color-text-muted);
-}
-
-.good {
-  align-self: flex-start;
 }
 
 @media (max-width: 1000px) {
