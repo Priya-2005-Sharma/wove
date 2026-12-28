@@ -79,6 +79,8 @@ const shapes = {
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </>
   ),
+  trash: <path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" />,
+  export: <path d="M12 4v10M8 8l4-4 4 4M5 13v6h14v-6" />,
   silhouette: (
     <path
       d="M8 4L4 8l2 3 2-1v3l-1 7h4l1-5 1 5h4l-1-7v-3l2 1 2-3-4-4c-1 1.5-2.3 2-4 2s-3-.5-4-2z"

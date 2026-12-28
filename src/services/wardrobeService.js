@@ -37,6 +37,7 @@ import { countWears } from '../domain/wardrobe/countWears.js'
 import { createPiece, findDuplicate } from '../domain/wardrobe/createPiece.js'
 import { findNewLooks, pickExamples } from '../domain/wardrobe/findNewLooks.js'
 import { readInsights } from '../domain/wardrobe/readInsights.js'
+import { readLearning } from '../domain/wardrobe/readLearning.js'
 
 const store = {
   pieces: copy(mockPieces),
@@ -248,7 +249,59 @@ export async function updatePreferences(changes) {
     throw new Error(`Unknown variety: ${updated.variety}`)
   }
   store.preferences = updated
+  announceChange()
   return copy(store.preferences)
+}
+
+/*
+  What Profile shows:
+    preferences
+    examples    the best look for each style, such as { relaxed: look }. Null
+                when no look can be made
+    learning    see readLearning
+    pieceCount  every piece, also the archived ones
+*/
+export async function getProfile() {
+  const context = createContext({})
+  const examples = Object.keys(STYLES).map((style) => {
+    const preferences = { ...store.preferences, style }
+    const [best] = recommendLooks(store.pieces, { ...context, preferences }, 1)
+    return [style, best ?? null]
+  })
+  return copy({
+    preferences: store.preferences,
+    examples: Object.fromEntries(examples),
+    learning: readLearning(store.pieces, context),
+    pieceCount: store.pieces.length,
+  })
+}
+
+/* Everything at once */
+
+// Everything Wove holds about the person, to read or to take elsewhere.
+export async function getEverything() {
+  return copy(store)
+}
+
+// Preferences stay, because they say nothing about the clothes.
+export async function deleteAllPieces() {
+  Object.assign(store, {
+    pieces: [],
+    savedLooks: [],
+    plans: [],
+    wearHistory: [],
+    feedback: [],
+  })
+  announceChange()
+}
+
+// Puts the sample clothes and their history in place of whatever is there.
+export async function restoreSamples() {
+  Object.assign(store, {
+    pieces: copy(mockPieces),
+    ...createMockActivity(getToday()),
+  })
+  announceChange()
 }
 
 /*
@@ -486,6 +539,36 @@ export async function addFeedback({
   }
   store.feedback.push(entry)
   return copy(entry)
+}
+
+/*
+  Forgets every like, rejection and "too cold", but not what was worn. Give the
+  answer to restoreAnswers to undo it.
+*/
+export async function forgetAnswers() {
+  const forgotten = {
+    feedback: store.feedback,
+    comforts: store.wearHistory
+      .filter(({ comfort }) => comfort)
+      .map(({ id, comfort }) => ({ id, comfort })),
+  }
+  store.feedback = []
+  for (const entry of store.wearHistory) entry.comfort = null
+  announceChange()
+  return copy(forgotten)
+}
+
+// Answers given in the meantime stay.
+export async function restoreAnswers({ feedback, comforts }) {
+  const known = store.feedback.map(({ id }) => id)
+  store.feedback.unshift(
+    ...copy(feedback).filter(({ id }) => !known.includes(id)),
+  )
+  for (const { id, comfort } of comforts) {
+    const entry = store.wearHistory.find((other) => other.id === id)
+    if (entry) entry.comfort ??= comfort
+  }
+  announceChange()
 }
 
 export async function removeFeedback(entryId) {

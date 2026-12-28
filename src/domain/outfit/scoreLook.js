@@ -221,12 +221,16 @@ function scoreRested(pieces, context) {
 }
 
 // A look that felt "just right" counts as a liked one.
-function scoreLikes(pieces, { feedback, preferences, wearHistory }) {
-  if (!preferences.learnFromFeedback) return null
-  const liked = [
+export function getLikedEntries({ feedback, wearHistory }) {
+  return [
     ...feedback.filter((entry) => entry.reaction === 'liked'),
     ...wearHistory.filter((entry) => entry.comfort === 'right'),
   ]
+}
+
+function scoreLikes(pieces, context) {
+  if (!context.preferences.learnFromFeedback) return null
+  const liked = getLikedEntries(context)
 
   let count = 0
   for (const piece of pieces) {

@@ -265,6 +265,73 @@ describe('preferences', () => {
   })
 })
 
+describe('profile', () => {
+  it('shows the best look for each style, in allowed colours', async () => {
+    const { examples, pieceCount, preferences } = await service.getProfile()
+    expect(Object.keys(examples)).toEqual(['relaxed', 'tailored', 'minimal'])
+    const [best] = await service.getRecommendedLooks({ limit: 1 })
+    expect(examples[preferences.style].id).toBe(best.id)
+    expect(pieceCount).toBe(21)
+  })
+
+  it('tells the other screens about a new preference', async () => {
+    const listener = vi.fn()
+    service.subscribe(listener)
+    await service.updatePreferences({ style: 'tailored' })
+    expect(listener).toHaveBeenCalledOnce()
+  })
+
+  it('forgets every answer but not what was worn, and can undo it', async () => {
+    await service.setComfort('w6', 'cold')
+    const history = await service.getWearHistory()
+    const feedback = await service.getFeedback()
+
+    const forgotten = await service.forgetAnswers()
+    expect(await service.getFeedback()).toEqual([])
+    expect(await service.getWearHistory()).toHaveLength(history.length)
+    expect((await service.getProfile()).learning).toEqual({
+      favorite: null,
+      warmthShift: 0,
+      canForget: false,
+    })
+
+    await service.restoreAnswers(forgotten)
+    expect(await service.getFeedback()).toEqual(feedback)
+    expect((await service.getWearHistory()).at(-1).comfort).toBe('cold')
+  })
+
+  it('exports everything, and hands out a copy', async () => {
+    const everything = await service.getEverything()
+    expect(Object.keys(everything).sort()).toEqual([
+      'feedback',
+      'pieces',
+      'plans',
+      'preferences',
+      'savedLooks',
+      'wearHistory',
+    ])
+    everything.pieces.pop()
+    expect(await service.getPieces()).toHaveLength(21)
+  })
+
+  it('deletes everything about the clothes, and brings the samples back', async () => {
+    await service.updatePreferences({ style: 'minimal' })
+    await service.deleteAllPieces()
+    const { examples, pieceCount, preferences } = await service.getProfile()
+    expect(pieceCount).toBe(0)
+    expect(Object.values(examples)).toEqual([null, null, null])
+    expect(preferences.style).toBe('minimal')
+    for (const load of ['getSavedLooks', 'getPlans', 'getWearHistory']) {
+      expect(await service[load]()).toEqual([])
+    }
+    await expect(service.getYourWeek()).resolves.toBeTruthy()
+
+    await service.restoreSamples()
+    expect(await service.getPieces()).toHaveLength(21)
+    expect(await service.getWearHistory()).toHaveLength(6)
+  })
+})
+
 describe('saved looks', () => {
   it('saves a look once, however often it is asked', async () => {
     await service.saveLook(NEW_LOOK)
